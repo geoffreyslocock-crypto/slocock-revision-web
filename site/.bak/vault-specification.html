@@ -1,0 +1,356 @@
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+<style>
+#sr-portal {
+  --sr-bg: #ffffff;
+  --sr-surface: #f8fafc;
+  --sr-border: #cbd5e1;
+  --sr-text: #1e293b;
+  --sr-muted: #475569;
+  --sr-accent: #041e42;
+  --sr-link: #9e1b2c;
+  --sr-warn-bg: #fef3c7;
+  --sr-warn-border: #c8102e;
+  font-family: "Merriweather", Georgia, "Palatino Linotype", "Liberation Serif", "DejaVu Serif", serif;
+  color: var(--sr-text);
+  background: var(--sr-bg);
+  line-height: 1.65;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+  box-sizing: border-box;
+}
+#sr-portal *, #sr-portal *::before, #sr-portal *::after { box-sizing: inherit; }
+#sr-portal .sr-banner { background: var(--sr-accent); color: #f8fafc; padding: 1.25rem 1.5rem; border-radius: 6px; margin-bottom: 1.25rem; }
+#sr-portal .sr-banner-sub { margin: 0; font-size: 0.92rem; color: #cbd5e1; }
+#sr-portal .sr-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; padding: 0.7rem 1rem 0.85rem; background: #041e42; border-top: 1px solid #334155; border-radius: 0; margin: 0; }
+#sr-portal .sr-nav a { text-decoration: none; color: #cbd5e1; font-size: 0.88rem; font-weight: 600; padding: 0.35rem 0.7rem; border-radius: 4px; border: 1px solid transparent; transition: background 0.15s ease, color 0.15s ease; }
+#sr-portal .sr-nav a:hover { background: #1e293b; color: #ffffff; border-color: #475569; }
+#sr-portal .sr-nav a.sr-active { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
+#sr-portal .sr-banner-title, #sr-portal h1, #sr-portal h2, #sr-portal h3 { font-family: "Playfair Display", "Merriweather", Georgia, "Palatino Linotype", "Liberation Serif", serif; color: var(--sr-accent); margin-top: 1.6rem; margin-bottom: 0.6rem; line-height: 1.3; }
+#sr-portal .sr-banner-title { font-family: "Playfair Display", Georgia, "Palatino Linotype", "Liberation Serif", serif; margin: 0 0 0.25rem 0; font-size: 1.35rem; font-weight: 900; letter-spacing: 0.02em; color: #f8fafc; }
+#sr-portal h1 { font-size: 1.6rem; border-bottom: 2px solid var(--sr-border); padding-bottom: 0.4rem; }
+#sr-portal h2 { font-size: 1.25rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.25rem; }
+#sr-portal p, #sr-portal ul, #sr-portal ol { margin: 0 0 1rem 0; }
+#sr-portal ul, #sr-portal ol { padding-left: 1.4rem; }
+#sr-portal li { margin-bottom: 0.35rem; }
+#sr-portal a { color: var(--sr-link); }
+#sr-portal code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88em; background: #f1f5f9; padding: 0.12rem 0.35rem; border-radius: 3px; border: 1px solid #e2e8f0; }
+#sr-portal pre { background: #041e42; color: #f8fafc; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 0 0 1.25rem 0; }
+#sr-portal pre code { background: transparent; border: none; color: inherit; padding: 0; }
+#sr-portal table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem 0; font-size: 0.93rem; }
+#sr-portal th, #sr-portal td { border: 1px solid var(--sr-border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+#sr-portal th { background: var(--sr-surface); font-weight: 700; color: var(--sr-accent); }
+#sr-portal blockquote { margin: 1rem 0; padding: 0.75rem 1rem; border-left: 4px solid var(--sr-accent); background: var(--sr-surface); color: var(--sr-muted); }
+#sr-portal mark.sr-usb-flag { background: var(--sr-warn-bg); border: 1px solid var(--sr-warn-border); color: #92400e; padding: 0.05rem 0.3rem; border-radius: 3px; font-weight: 700; }
+
+
+#sr-portal .sr-content ul {
+  list-style: none;
+  padding-left: 0.25rem;
+}
+#sr-portal .sr-content ul > li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 0.55rem;
+}
+#sr-portal .sr-content ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 13px;
+  height: 15px;
+  background-repeat: no-repeat;
+  background-size: 13px 15px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='15' viewBox='0 0 24 28' fill='none' stroke='%230f172a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2C8.5 2 6.5 4.8 6.5 8.5c0 2.5-2.5 5.5-2.5 9.5 0 4 3.5 6.5 8 6.5s8-2.5 8-6.5c0-4-2.5-7-2.5-9.5C17.5 4.8 15.5 2 12 2z'/%3E%3Cpath d='M9.5 11.5c0 3 1 6.5 2.5 6.5s2.5-3.5 2.5-6.5' stroke-width='1.5'/%3E%3Cpath d='M11 7.5l1 1.5 1-1.5' fill='%230f172a'/%3E%3Cpath d='M8.5 24.5l-1.5 1.5M15.5 24.5l1.5 1.5'/%3E%3C/svg%3E");
+}
+
+#sr-portal .sr-signature-cartouche {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0 0.5rem;
+  padding: 1rem 1.5rem;
+  background-color: #041e42;
+  color: #f7edd4;
+  border: 1px solid #c8102e;
+  border-radius: 8px;
+}
+#sr-portal .sr-medallion-badge {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 2px solid #c8102e;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #f7edd4;
+  flex-shrink: 0;
+}
+#sr-portal .sr-signature-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #f7edd4;
+}
+#sr-portal .sr-signature-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: #f7edd4;
+  opacity: 0.92;
+}
+#sr-portal .sr-signature-cartouche code {
+  background-color: rgba(247, 237, 212, 0.14);
+  color: #f7edd4;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+#sr-portal .sr-medallion {
+  margin-top: 2rem;
+  background: #efe5cf;
+  color: #1b1917;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  box-shadow: 0 1px 3px rgba(27, 25, 23, 0.08);
+}
+#sr-portal .sr-medallion-head { margin-bottom: 0.3rem; }
+#sr-portal .sr-medallion-monogram {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: #1b1917;
+}
+#sr-portal .sr-medallion-motto {
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+}
+#sr-portal .sr-medallion-t1 { padding: 0.8rem 1.05rem; border: 1px solid #57534e; }
+#sr-portal .sr-medallion-t2 { padding: 0.95rem 1.2rem; border: 1px solid #57534e; border-left: 5px solid #0f172a; }
+#sr-portal .sr-medallion-t3 {
+  padding: 1.05rem 1.3rem;
+  border: 2px solid #0f172a;
+  box-shadow: inset 0 0 0 3px #efe5cf, inset 0 0 0 4px rgba(15, 23, 42, 0.45);
+}
+.sr-signature-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0.9rem;
+  padding: 0.65rem 0.95rem;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #c8102e;
+  border-radius: 6px;
+}
+.sr-signature-box .sr-signature-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  margin: 0;
+  opacity: 1;
+  color: #0f172a;
+}
+.sr-signature-box .sr-signature-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #041e42;
+}
+.sr-signature-box .sr-signature-role {
+  font-size: 0.82rem;
+  color: #334155;
+}
+.sr-signature-box .sr-signature-name {
+  margin-left: auto;
+  padding: 0.45rem 1rem;
+  background-color: #041e42;
+  color: #f7edd4;
+  border: 1px solid #c8102e;
+  border-radius: 5px;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+</style>
+<div id="sr-portal">
+  <div class="sr-banner" style="padding:0;overflow:hidden;">
+    <img src="assets/master-header.jpg" alt="S-R Master Header Banner — Raven perched upon a classical bust with calipers and architectural drafting instruments" style="width:100%;height:auto;display:block;border-bottom:2px solid #1e293b;">
+    <div style="padding:1rem 1.5rem 0.85rem;text-align:center;">
+      <div class="sr-banner-title" style="display:flex;align-items:center;justify-content:center;text-align:center;margin:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="42" height="42" style="vertical-align:middle;margin-right:0.75rem;flex-shrink:0;" aria-hidden="true">
+  <rect x="1" y="1" width="62" height="62" rx="12" ry="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g class="sr-gear-ring" fill="#0f172a">
+    <rect x="29" y="7" width="6" height="7" rx="1.2"/>
+    <rect x="29" y="50" width="6" height="7" rx="1.2"/>
+    <rect x="7" y="29" width="7" height="6" rx="1.2"/>
+    <rect x="50" y="29" width="7" height="6" rx="1.2"/>
+    <rect x="29" y="7" width="6" height="7" rx="1.2" transform="rotate(45 32 32)"/>
+    <rect x="29" y="50" width="6" height="7" rx="1.2" transform="rotate(45 32 32)"/>
+    <rect x="7" y="29" width="7" height="6" rx="1.2" transform="rotate(45 32 32)"/>
+    <rect x="50" y="29" width="7" height="6" rx="1.2" transform="rotate(45 32 32)"/>
+    <circle cx="32" cy="32" r="18.5"/>
+  </g>
+  <circle cx="32" cy="32" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="32" y="36.5" text-anchor="middle" fill="#0f172a" font-family="Playfair Display, Georgia, serif" font-weight="900" font-size="12.5" letter-spacing="0.4">S·R</text>
+</svg><span>SLOCOCK RESTORATION &amp; REVISION SYSTEM</span></div>
+    </div>
+    <nav class="sr-nav"><a href="index.html">Overview (README)</a><a href="vault-specification.html" class="sr-active">Vault Specification</a><a href="essay-1.html">Essay I: Core</a><a href="essay-2.html">Essay II: Tracks &amp; Bridge</a><a href="essay-3.html">Essay III: Kaizen</a><a href="essay-4.html">Essay IV: Hardware &amp; Rescue</a><a href="essay-5.html">Essay V: Poe &amp; The Raven</a><a href="essay-6.html">Essay VI: Toolmaker’s Paradox</a><a href="evaluation.html">Evaluation &amp; Field Notes</a>    <a href="system-stability.html">System Stability</a>
+  </nav>
+  </div>
+  <section id="sr-visual-bench" class="visual-bench" aria-label="Visual Identity and Live Telemetry" style="margin:1rem 1.25rem 0.5rem;padding:0.9rem 1rem;border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+      <span style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:#475569;font-weight:600;">Visual Exhibits (3 × ~2 in Square) — Click to Enlarge</span>
+      <button type="button" onclick="toggleBenchStrip(false)" style="background:#e2e8f0;color:#1e293b;border:1px solid #cbd5e1;border-radius:4px;padding:0.2rem 0.55rem;cursor:pointer;font-size:0.78rem;">Close</button>
+    </div>
+    <div id="sr-visual-bench-body" style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:flex-start;">
+      <figure style="margin:0;width:192px;box-sizing:content-box;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:0.6rem;cursor:zoom-in;" onclick="openBenchLightbox('assets/btop-telemetry.png', 'Live btop Telemetry — Ryzen 5 5600 at 32°C per thread (36°C package), GPU 39°C, slocock-vault-2 mounted')">
+        <img src="assets/btop-telemetry.png" alt="Live btop system telemetry screenshot" style="width:192px;height:192px;object-fit:cover;border-radius:4px;border:1px solid #1e293b;display:block;">
+        <figcaption style="margin-top:0.45rem;font-size:0.8rem;color:#334155;text-align:center;"><strong>Live Telemetry (<code>btop</code>)</strong><br><span style="color:#64748b;">Click to inspect full screen</span></figcaption>
+      </figure>
+      <figure style="margin:0;width:192px;box-sizing:content-box;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:0.6rem;cursor:zoom-in;" onclick="openBenchLightbox('assets/raven-desk-wooting.jpg', 'Editorial desk scene with Poe’s Raven and a similar, smaller version of the Wooting Two HE — illustrating the choice between a compact footprint and the full-size Wooting Two HE used on this workstation (paired with a large-format Samsung TV display)')">
+        <img src="assets/raven-desk-wooting.jpg" alt="Editorial desk illustration featuring Poe's The Raven alongside a similar, smaller version of the Wooting Two HE keyboard" style="width:192px;height:192px;object-fit:cover;border-radius:4px;border:1px solid #1e293b;display:block;">
+        <figcaption style="margin-top:0.45rem;font-size:0.8rem;color:#334155;text-align:center;"><strong>Editorial Desk Scene</strong><br><span style="color:#64748b;">Similar, smaller version of the Wooting Two HE</span></figcaption>
+      </figure>
+      <figure style="margin:0;width:192px;box-sizing:content-box;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:0.6rem;cursor:zoom-in;" onclick="openBenchLightbox('assets/workspace-setup.png', 'Workstation & Input Chain — Wooting Two UK ISO keyboard, Logitech MX Ergo S trackball, wireless microphone kit, and Samsung television display')">
+        <img src="assets/workspace-setup.png" alt="Geoffrey Slocock's desk setup with Wooting Two UK ISO keyboard, Logitech MX Ergo S trackball, wireless microphone kit, and Samsung television display" style="width:192px;height:192px;object-fit:cover;border-radius:4px;border:1px solid #1e293b;display:block;">
+        <figcaption style="margin-top:0.45rem;font-size:0.8rem;color:#334155;text-align:center;"><strong>Workstation Hardware</strong><br><span style="color:#64748b;">Wooting Two, MX Ergo S &amp; wireless mic</span><br><a href="#hardware-items-popup" onclick="event.stopPropagation(); document.getElementById('hardware-items-popup').showModal(); return false;" style="font-size:0.76rem;color:#0f172a;text-decoration:underline;">Mic &amp; mouse notes</a></figcaption>
+      </figure>
+    </div>
+  </section>
+  <div id="sr-visual-bench-reopen" style="display:none;margin:0.75rem 1.25rem 0;text-align:right;">
+    <button type="button" onclick="toggleBenchStrip(true)" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:4px;padding:0.2rem 0.6rem;cursor:pointer;font-size:0.78rem;">Show Visual Exhibits</button>
+  </div>
+
+  <article class="sr-content">
+<h1>SLOCOCK-REVISION: VAULT SPECIFICATION</h1>
+<blockquote><p><strong>AI Mentor / Assistant Handoff Note:</strong></p></blockquote>
+<blockquote><p><em>The diagnostics, specifications, and numbered topics in this document are structured so that—whenever you choose—you can share them directly with an AI mentor or assistant at the start of a session to talk through recovery options before making changes.</em></p></blockquote>
+<hr>
+<h2>1. Core Principle: Two Tiers, One Clear Boundary</h2>
+<p><code>slocock-revision</code> separates <strong>living system state</strong> from <strong>portable recovery insurance</strong> so that neither a desktop crash nor an OS reinstall becomes a single point of failure.</p>
+<table>
+<tr><th>Tier</th><th>Location</th><th>Role</th><th>Authority</th></tr>
+<tr><td><strong>Local Durable Core</strong></td><td><code>~/slocock-revision</code></td><td>Primary working vault for scripts, diagnostics, specs, and local recovery state.</td><td><strong>Authoritative source of truth</strong> on the active machine.</td></tr>
+<tr><td><strong>Vault 2 Bridge</strong></td><td><code>/mnt/slocock-vault-2</code> <em>(dedicated NVMe partition)</em></td><td>Permanent, fast secondary NVMe partition carrying synced core backups and <code>.deb</code> installers.</td><td><strong>Isolated NVMe mirror &amp; recovery anchor</strong>—survives OS root wipes without needing a plugged-in USB stick.</td></tr>
+</table>
+<hr>
+<h2>2. What Belongs Inside the Vault (<code>~/slocock-revision</code>)</h2>
+<ol>
+<li><strong>Human-Readable Specifications &amp; Orientation Docs:</strong></li>
+</ol>
+<p>   Plain-text / Markdown files (<code>ABOUT.txt</code>, <code>VAULT_SPECIFICATION.md</code>) explaining how the recovery environment works without hidden magic.</p>
+<ol>
+<li><strong>Recovery &amp; Diagnostic Snapshots:</strong></li>
+</ol>
+<p>   Inspectable lists of installed packages, display/Wayland session diagnostics, and known-good configuration backups.</p>
+<ol>
+<li><strong>Packaged Installers (<code>.deb</code> artifacts):</strong></li>
+</ol>
+<p>   Built versions of <code>slocock-revision</code> ready to be mirrored to the <strong>Vault 2</strong> bridge (<code>/mnt/slocock-vault-2</code>) for rapid local or live-environment restoration.</p>
+<hr>
+<h2>3. What Stays Outside the Vault</h2>
+<ul>
+<li><strong>Ephemeral Runtime &amp; Display State:</strong> Wayland compositor sockets, <code>/tmp</code> locks, and active session caches (too volatile and hardware-bound to belong in durable recovery storage).</li>
+<li><strong>Unverified Bulk Media or General Downloads:</strong> Kept out so the vault stays lean, fast to sync to <code>/mnt/slocock-vault-2</code>, and easy to audit at a glance.</li>
+<li><strong>Package Build Staging (<code>~/slocock-build</code>):</strong> Maintained as the dedicated Debian packaging tree that compiles into <code>.deb</code> releases, rather than cluttering the runtime vault itself.</li>
+</ul>
+<hr>
+<h2>4. Bridge Sync Rules (<code>Vault 2</code> / <code>/mnt/slocock-vault-2</code>)</h2>
+<ul>
+<li><strong>Mount Point &amp; Storage:</strong> Vault 2 is a dedicated NVMe partition mounted persistently at <strong><code>/mnt/slocock-vault-2</code></strong> (with sync payload stored under <code>/mnt/slocock-vault-2/slocock-revision-bridge</code>).</li>
+<li><strong>One-Way Intentional Sync:</strong> Changes are authored and verified locally in <code>~/slocock-revision</code> (and built in <code>~/slocock-build</code>), then explicitly synced outward to Vault 2 via the top-bar menu (<code>1. Sync Core &amp; .deb to Vault 2 (/mnt/slocock-vault-2)</code>).</li>
+<li><strong>Graceful Absence:</strong> If <code>/mnt/slocock-vault-2</code> is unmounted, the local core remains 100% functional; the tray indicator simply reports <code>Bridge: Vault 2 Not Mounted</code>.</li>
+</ul>
+<hr>
+<blockquote><p><strong>End-of-Document Handoff Reminder:</strong></p></blockquote>
+<blockquote><p><em>If you are consulting an AI assistant about a Wayland lockup, package regression, or restoration step, paste this specification alongside your current diagnostic readout so your exact directory paths and bridge rules are clear from the outset.</em></p></blockquote>
+  
+    <aside class="sr-medallion sr-medallion-t3" aria-label="Tier III Master Medallion">
+      <div class="sr-medallion-head"><span class="sr-medallion-monogram">S–R · Tier III · Master Medallion</span> &mdash; <span class="sr-medallion-motto">Corax et Copiam</span></div>
+      <p style="margin:0;">Foundational architecture specification—governing Vault 2 discipline, packaging integrity, and system-wide restoration standards.</p>
+      <div class="sr-signature-box" role="note" aria-label="Author signature">
+        <div class="sr-signature-meta">
+          <span class="sr-signature-label">Author Sign-Off</span>
+          <span class="sr-signature-role">Tier III · Master Medallion</span>
+        </div>
+        <span class="sr-signature-name">Geoffrey Slocock</span>
+      </div>
+    </aside>
+  </article>
+  <footer class="sr-signature-cartouche" aria-label="Author Attribution">
+      <div class="sr-medallion-badge" aria-hidden="true">S–R</div>
+      <div class="sr-signature-text">
+        <p class="sr-signature-title">Slocock Revision</p>
+        <p class="sr-signature-meta">
+          Crafted in Brentwood, UK &bull; Packaged &amp; Maintained via <code>slocock-tray</code>
+        </p>
+      </div>
+    </footer>
+</div>
+
+<dialog id="bench-lightbox" style="max-width:90vw;max-height:90vh;border:1px solid #cbd5e1;border-radius:8px;padding:1rem;background:#ffffff;color:#0f172a;box-shadow:0 16px 40px rgba(15,23,42,0.35);">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:0.75rem;">
+    <span id="bench-lightbox-caption" style="font-size:0.9rem;color:#1e293b;font-weight:500;"></span>
+    <button type="button" onclick="document.getElementById('bench-lightbox').close()" style="background:#e2e8f0;color:#1e293b;border:1px solid #cbd5e1;border-radius:4px;padding:0.25rem 0.65rem;cursor:pointer;font-size:0.8rem;">Close</button>
+  </div>
+  <img id="bench-lightbox-img" src="" alt="" style="max-width:84vw;max-height:75vh;object-fit:contain;display:block;margin:0 auto;border-radius:4px;">
+</dialog>
+<script>
+function openBenchLightbox(src, captionText) {
+  var dlg = document.getElementById("bench-lightbox");
+  var img = document.getElementById("bench-lightbox-img");
+  var cap = document.getElementById("bench-lightbox-caption");
+  if (!dlg || !img) return;
+  img.src = src;
+  img.alt = captionText || "";
+  if (cap) {
+    cap.textContent = captionText || "";
+    if (src && src.indexOf("workspace-setup") !== -1) {
+      var noteLink = document.createElement("a");
+      noteLink.href = "#hardware-items-popup";
+      noteLink.textContent = "Mic & mouse notes";
+      noteLink.style.cssText = "margin-left:0.65rem;font-size:0.84rem;color:#0f172a;text-decoration:underline;white-space:nowrap;";
+      noteLink.onclick = function(e) {
+        e.preventDefault();
+        var p = document.getElementById("hardware-items-popup");
+        if (p && typeof p.showModal === "function") p.showModal();
+      };
+      cap.appendChild(noteLink);
+    }
+  }
+  if (typeof dlg.showModal === "function") {
+    dlg.showModal();
+  } else {
+    dlg.setAttribute("open", "");
+  }
+}
+function toggleBenchStrip(show) {
+  var strip = document.getElementById("sr-visual-bench");
+  var reopen = document.getElementById("sr-visual-bench-reopen");
+  if (strip) strip.style.display = show ? "" : "none";
+  if (reopen) reopen.style.display = show ? "none" : "";
+}
+</script>
+
+<dialog id="hardware-items-popup" style="max-width:480px;width:90vw;border:1px solid #cbd5e1;border-radius:8px;padding:1.1rem 1.25rem;background:#ffffff;color:#0f172a;box-shadow:0 12px 32px rgba(15,23,42,0.25);">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.65rem;">
+    <strong style="font-size:0.95rem;">Workstation Items on Display</strong>
+    <button type="button" onclick="document.getElementById('hardware-items-popup').close()" style="background:#e2e8f0;color:#1e293b;border:1px solid #cbd5e1;border-radius:4px;padding:0.2rem 0.55rem;cursor:pointer;font-size:0.78rem;">Close</button>
+  </div>
+  <p style="margin:0 0 0.6rem;font-size:0.86rem;line-height:1.45;color:#334155;"><strong>Wireless Microphone Kit:</strong> Compact clip-on/desktop wireless mic setup kept at hand on the desk for quick voice notes and dictation without cable clutter.</p>
+  <p style="margin:0;font-size:0.86rem;line-height:1.45;color:#334155;"><strong>Logitech MX Ergo S Trackball:</strong> Angled thumb trackball mouse used to reduce wrist strain and keep pointer movement stationary in a tight desk footprint alongside the keyboard and display.</p>
+</dialog>

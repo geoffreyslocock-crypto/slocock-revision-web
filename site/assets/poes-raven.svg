@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" width="240" height="260" role="img" aria-label="Poe's Raven perched on the Bust of Pallas">
+  <rect x="14" y="12" width="212" height="236" rx="4" fill="#f6f1e7" stroke="#26231e" stroke-width="2"/>
+  <rect x="20" y="18" width="200" height="224" rx="2" fill="none" stroke="#26231e" stroke-width="0.8" opacity="0.55"/>
+  <!-- Raven perched in profile facing left -->
+  <path fill="#1b1917" d="M138 36c-7-5-17-5-24 0l-12 9c-10 7-18 17-22 29l-14 23 22-7 13 9h15l-4 15h8l6-15h9l4 15h8l-3-16c9-6 14-17 13-29-1-9-4-17-8-24l15-5-11-7c-1-1-2-2-4-3z"/>
+  <!-- Fine feather hatch accents -->
+  <path stroke="#f6f1e7" stroke-width="1.2" fill="none" opacity="0.45" d="M92 66l14-4M86 75l17-5M82 84l20-6M116 86l12 10"/>
+  <!-- Bust of Pallas -->
+  <path fill="#1b1917" d="M92 126h56v8H92zm-8 10h72l6 14-10 8v28l12 14H78l12-14v-28l-10-8 4-14z"/>
+  <!-- Plinth & Caption -->
+  <rect x="74" y="198" width="92" height="6" fill="#1b1917"/>
+  <text x="120" y="226" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" letter-spacing="2" fill="#1b1917">POE'S RAVEN</text>
+</svg>

@@ -1,0 +1,485 @@
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+<style>
+#sr-portal {
+  --sr-bg: #ffffff;
+  --sr-surface: #f8fafc;
+  --sr-border: #cbd5e1;
+  --sr-text: #1e293b;
+  --sr-muted: #475569;
+  --sr-accent: #041e42;
+  --sr-link: #9e1b2c;
+  --sr-warn-bg: #fef3c7;
+  --sr-warn-border: #c8102e;
+  font-family: "Merriweather", Georgia, "Palatino Linotype", "Liberation Serif", "DejaVu Serif", serif;
+  color: var(--sr-text);
+  background: var(--sr-bg);
+  line-height: 1.65;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+  box-sizing: border-box;
+}
+#sr-portal *, #sr-portal *::before, #sr-portal *::after { box-sizing: inherit; }
+#sr-portal .sr-banner { background: var(--sr-accent); color: #f8fafc; padding: 1.25rem 1.5rem; border-radius: 6px; margin-bottom: 1.25rem; }
+#sr-portal .sr-banner-sub { margin: 0; font-size: 0.92rem; color: #cbd5e1; }
+#sr-portal .sr-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; padding: 0.7rem 1rem 0.85rem; background: #041e42; border-top: 1px solid #334155; border-radius: 0; margin: 0; }
+#sr-portal .sr-nav a { text-decoration: none; color: #cbd5e1; font-size: 0.88rem; font-weight: 600; padding: 0.35rem 0.7rem; border-radius: 4px; border: 1px solid transparent; transition: background 0.15s ease, color 0.15s ease; }
+#sr-portal .sr-nav a:hover { background: #1e293b; color: #ffffff; border-color: #475569; }
+#sr-portal .sr-nav a.sr-active { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
+#sr-portal .sr-banner-title, #sr-portal h1, #sr-portal h2, #sr-portal h3 { font-family: "Playfair Display", "Merriweather", Georgia, "Palatino Linotype", "Liberation Serif", serif; color: var(--sr-accent); margin-top: 1.6rem; margin-bottom: 0.6rem; line-height: 1.3; }
+#sr-portal .sr-banner-title { font-family: "Playfair Display", Georgia, "Palatino Linotype", "Liberation Serif", serif; margin: 0 0 0.25rem 0; font-size: 1.35rem; font-weight: 900; letter-spacing: 0.02em; color: #f8fafc; }
+#sr-portal h1 { font-size: 1.6rem; border-bottom: 2px solid var(--sr-border); padding-bottom: 0.4rem; }
+#sr-portal h2 { font-size: 1.25rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.25rem; }
+#sr-portal p, #sr-portal ul, #sr-portal ol { margin: 0 0 1rem 0; }
+#sr-portal ul, #sr-portal ol { padding-left: 1.4rem; }
+#sr-portal li { margin-bottom: 0.35rem; }
+#sr-portal a { color: var(--sr-link); }
+#sr-portal code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88em; background: #f1f5f9; padding: 0.12rem 0.35rem; border-radius: 3px; border: 1px solid #e2e8f0; }
+#sr-portal pre { background: #041e42; color: #f8fafc; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 0 0 1.25rem 0; }
+#sr-portal pre code { background: transparent; border: none; color: inherit; padding: 0; }
+#sr-portal table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem 0; font-size: 0.93rem; }
+#sr-portal th, #sr-portal td { border: 1px solid var(--sr-border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+#sr-portal th { background: var(--sr-surface); font-weight: 700; color: var(--sr-accent); }
+#sr-portal blockquote { margin: 1rem 0; padding: 0.75rem 1rem; border-left: 4px solid var(--sr-accent); background: var(--sr-surface); color: var(--sr-muted); }
+#sr-portal mark.sr-usb-flag { background: var(--sr-warn-bg); border: 1px solid var(--sr-warn-border); color: #92400e; padding: 0.05rem 0.3rem; border-radius: 3px; font-weight: 700; }
+
+
+#sr-portal .sr-content ul {
+  list-style: none;
+  padding-left: 0.25rem;
+}
+#sr-portal .sr-content ul > li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 0.55rem;
+}
+#sr-portal .sr-content ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 13px;
+  height: 15px;
+  background-repeat: no-repeat;
+  background-size: 13px 15px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='15' viewBox='0 0 24 28' fill='none' stroke='%230f172a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2C8.5 2 6.5 4.8 6.5 8.5c0 2.5-2.5 5.5-2.5 9.5 0 4 3.5 6.5 8 6.5s8-2.5 8-6.5c0-4-2.5-7-2.5-9.5C17.5 4.8 15.5 2 12 2z'/%3E%3Cpath d='M9.5 11.5c0 3 1 6.5 2.5 6.5s2.5-3.5 2.5-6.5' stroke-width='1.5'/%3E%3Cpath d='M11 7.5l1 1.5 1-1.5' fill='%230f172a'/%3E%3Cpath d='M8.5 24.5l-1.5 1.5M15.5 24.5l1.5 1.5'/%3E%3C/svg%3E");
+}
+
+#sr-portal .sr-signature-cartouche {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0 0.5rem;
+  padding: 1rem 1.5rem;
+  background-color: #041e42;
+  color: #f7edd4;
+  border: 1px solid #c8102e;
+  border-radius: 8px;
+}
+#sr-portal .sr-medallion-badge {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 2px solid #c8102e;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #f7edd4;
+  flex-shrink: 0;
+}
+#sr-portal .sr-signature-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #f7edd4;
+}
+#sr-portal .sr-signature-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: #f7edd4;
+  opacity: 0.92;
+}
+#sr-portal .sr-signature-cartouche code {
+  background-color: rgba(247, 237, 212, 0.14);
+  color: #f7edd4;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+#sr-portal .sr-medallion {
+  margin-top: 2rem;
+  background: #efe5cf;
+  color: #1b1917;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  box-shadow: 0 1px 3px rgba(27, 25, 23, 0.08);
+
+  display: flow-root;
+}
+#sr-portal .sr-medallion-head { margin-bottom: 0.3rem; }
+#sr-portal .sr-medallion-monogram {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: #1b1917;
+}
+#sr-portal .sr-medallion-motto {
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+}
+#sr-portal .sr-medallion-t1 { padding: 0.8rem 1.05rem; border: 1px solid #57534e; }
+#sr-portal .sr-medallion-t2 { padding: 0.95rem 1.2rem; border: 1px solid #57534e; border-left: 5px solid #0f172a; }
+#sr-portal .sr-medallion-t3 {
+  padding: 1.05rem 1.3rem;
+  border: 2px solid #0f172a;
+  box-shadow: inset 0 0 0 3px #efe5cf, inset 0 0 0 4px rgba(15, 23, 42, 0.45);
+}
+
+#sr-portal .sr-medallion {
+  position: relative;
+}
+#sr-portal .sr-medallion-zoom-btn {
+  position: absolute;
+  top: -2.05rem;
+  right: 0.25rem;
+  font-size: 0.72rem;
+  line-height: 1;
+  padding: 0.24rem 0.52rem;
+  border-radius: 4px;
+  border: 1px solid #57534e;
+  background: #f7edd4;
+  color: #041e42;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 2;
+}
+#sr-portal .sr-medallion-zoom-btn:hover {
+  background: #d4af37;
+  color: #1b1917;
+}
+#sr-portal .sr-medallion-img {
+  float: right;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #26231e;
+  margin: -0.35rem 0 0.25rem 1.15rem;
+  cursor: zoom-in;
+  display: block;
+}
+.sr-medallion-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1.5rem;
+}
+.sr-medallion-modal.is-open {
+  display: flex;
+}
+.sr-medallion-modal-card {
+  position: relative;
+  background: #efe5cf;
+  color: #1b1917;
+  border: 2px solid #c8102e;
+  border-radius: 10px;
+  padding: 1rem 1.25rem 1.25rem;
+  max-width: min(90vw, 440px);
+  text-align: center;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+.sr-medallion-modal-card img {
+  width: min(72vw, 340px);
+  height: min(72vw, 340px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #1b1917;
+  display: block;
+  margin: 0.25rem auto 0.75rem;
+}
+.sr-medallion-modal-close {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.65rem;
+  border: 1px solid #57534e;
+  background: #f7edd4;
+  color: #1b1917;
+  border-radius: 4px;
+  width: 1.8rem;
+  height: 1.8rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+</style>
+<div id="sr-portal">
+  <div class="sr-banner" style="padding:0;overflow:hidden;">
+    <img src="assets/master-header.jpg" alt="S-R Master Header Banner — Raven perched upon a classical bust with calipers and architectural drafting instruments" style="width:100%;height:auto;display:block;border-bottom:2px solid #1e293b;">
+    <div style="padding:1rem 1.5rem 0.85rem;text-align:center;">
+      <div class="sr-banner-title" style="display:flex;align-items:center;justify-content:center;text-align:center;margin:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="42" height="42" style="vertical-align:middle;margin-right:0.75rem;flex-shrink:0;" aria-hidden="true">
+  <rect x="1" y="1" width="62" height="62" rx="12" ry="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g class="sr-gear-ring" fill="#0f172a">
+    <rect x="29" y="7" width="6" height="7" rx="1.2"/>
+    <rect x="29" y="50" width="6" height="7" rx="1.2"/>
+    <rect x="7" y="29" width="7" height="6" rx="1.2"/>
+    <rect x="50" y="29" width="7" height="6" rx="1.2"/>
+    <rect x="29" y="7" width="6" height="7" rx="1.2" transform="rotate(45 32 32)"/>
+    <rect x="29" y="50" width="6" height="7" rx="1.2" transform="rotate(45 32 32)"/>
+    <rect x="7" y="29" width="7" height="6" rx="1.2" transform="rotate(45 32 32)"/>
+    <rect x="50" y="29" width="7" height="6" rx="1.2" transform="rotate(45 32 32)"/>
+    <circle cx="32" cy="32" r="18.5"/>
+  </g>
+  <circle cx="32" cy="32" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="32" y="36.5" text-anchor="middle" fill="#0f172a" font-family="Playfair Display, Georgia, serif" font-weight="900" font-size="12.5" letter-spacing="0.4">S·R</text>
+</svg><span>SLOCOCK RESTORATION &amp; REVISION SYSTEM</span></div>
+    </div>
+    <nav class="sr-nav"><a href="index.html">Overview (README)</a><a href="vault-specification.html">Vault Specification</a><a href="essay-1.html">Essay I: Core</a><a href="essay-2.html">Essay II: Tracks &amp; Bridge</a><a href="essay-3.html">Essay III: Kaizen</a><a href="essay-4.html">Essay IV: Hardware &amp; Rescue</a><a href="essay-5.html">Essay V: Poe &amp; The Raven</a><a href="essay-6.html">Essay VI: Toolmaker’s Paradox</a><a href="evaluation.html" class="sr-active">Evaluation &amp; Field Notes</a>    <a href="system-stability.html">System Stability</a>
+  </nav>
+  </div>
+  <section id="sr-visual-bench" class="visual-bench" aria-label="Visual Identity and Live Telemetry" style="margin:1rem 1.25rem 0.5rem;padding:0.9rem 1rem;border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+      <span style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:#475569;font-weight:600;">Visual Exhibits (3 × ~2 in Square) — Click to Enlarge</span>
+      <button type="button" onclick="toggleBenchStrip(false)" style="background:#e2e8f0;color:#1e293b;border:1px solid #cbd5e1;border-radius:4px;padding:0.2rem 0.55rem;cursor:pointer;font-size:0.78rem;">Close</button>
+    </div>
+    <div id="sr-visual-bench-body" style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:flex-start;">
+      <figure style="margin:0;width:192px;box-sizing:content-box;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:0.6rem;cursor:zoom-in;" onclick="openBenchLightbox('assets/btop-telemetry.png', 'Live btop Telemetry — Ryzen 5 5600 at 32°C per thread (36°C package), GPU 39°C, slocock-vault-2 mounted')">
+        <img src="assets/btop-telemetry.png" alt="Live btop system telemetry screenshot" style="width:192px;height:192px;object-fit:cover;border-radius:4px;border:1px solid #1e293b;display:block;">
+        <figcaption style="margin-top:0.45rem;font-size:0.8rem;color:#334155;text-align:center;"><strong>Live Telemetry (<code>btop</code>)</strong><br><span style="color:#64748b;">Click to inspect full screen</span></figcaption>
+      </figure>
+      <figure style="margin:0;width:192px;box-sizing:content-box;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:0.6rem;cursor:zoom-in;" onclick="openBenchLightbox('assets/raven-desk-wooting.jpg', 'Editorial desk scene with Poe’s Raven and a similar, smaller version of the Wooting Two HE — illustrating the choice between a compact footprint and the full-size Wooting Two HE used on this workstation (paired with a large-format Samsung TV display)')">
+        <img src="assets/raven-desk-wooting.jpg" alt="Editorial desk illustration featuring Poe's The Raven alongside a similar, smaller version of the Wooting Two HE keyboard" style="width:192px;height:192px;object-fit:cover;border-radius:4px;border:1px solid #1e293b;display:block;">
+        <figcaption style="margin-top:0.45rem;font-size:0.8rem;color:#334155;text-align:center;"><strong>Editorial Desk Scene</strong><br><span style="color:#64748b;">Similar, smaller version of the Wooting Two HE</span></figcaption>
+      </figure>
+      <figure style="margin:0;width:192px;box-sizing:content-box;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:0.6rem;cursor:zoom-in;" onclick="openBenchLightbox('assets/workspace-setup.png', 'Workstation & Input Chain — Wooting Two UK ISO keyboard, Logitech MX Ergo S trackball, wireless microphone kit, and Samsung television display')">
+        <img src="assets/workspace-setup.png" alt="Geoffrey Slocock's desk setup with Wooting Two UK ISO keyboard, Logitech MX Ergo S trackball, wireless microphone kit, and Samsung television display" style="width:192px;height:192px;object-fit:cover;border-radius:4px;border:1px solid #1e293b;display:block;">
+        <figcaption style="margin-top:0.45rem;font-size:0.8rem;color:#334155;text-align:center;"><strong>Workstation Hardware</strong><br><span style="color:#64748b;">Wooting Two, MX Ergo S &amp; wireless mic</span><br><a href="#hardware-items-popup" onclick="event.stopPropagation(); document.getElementById('hardware-items-popup').showModal(); return false;" style="font-size:0.76rem;color:#0f172a;text-decoration:underline;">Mic &amp; mouse notes</a></figcaption>
+      </figure>
+    </div>
+  </section>
+  <div id="sr-visual-bench-reopen" style="display:none;margin:0.75rem 1.25rem 0;text-align:right;">
+    <button type="button" onclick="toggleBenchStrip(true)" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:4px;padding:0.2rem 0.6rem;cursor:pointer;font-size:0.78rem;">Show Visual Exhibits</button>
+  </div>
+
+  <article class="sr-content">
+<h1>Slocock Revision (S-R): Evaluation &amp; Field Notes</h1>
+<blockquote><p><strong>Status:</strong> Separate from the four-part Background Essay (<code>BACKGROUND_ESSAY.md</code> – <code>PAGE4.md</code>), this is a living operational record capturing practical field evaluations of the S-R workflow, hardware traps discovered along the road, and Geoffrey Slocock&#x27;s exact reference build—complete for Release 1.0, and open to future <em>Kaizen</em> additions.</p></blockquote>
+<h2>1. Field Evaluation: High-Speed Voice Dictation in the S-R Loop</h2>
+<p>One of the most striking operational findings during the development of Slocock Revision has been the effectiveness of pairing local voice dictation (<strong>VoxType</strong>, triggered via <code>Super + D</code>) directly with an AI mentor.</p>
+<ul>
+<li><strong>Overcoming Initial Quirks:</strong> Like any precision input method, voice dictation has a brief learning curve around hotkey muscle memory, phrasing, and punctuation cadence. Once past that threshold, dictation becomes markedly faster and less fatiguing than typing—allowing complex philosophical connections, structural edits, and system requirements to flow at the speed of thought.</li>
+<li><strong>Asymmetric Leverage (<em>Jinba Ittai</em> — &quot;A Rider on a Horse&quot;):</strong> Two people working together in conventional dialogue still lose significant bandwidth to turn-taking, context-setting, and manual transcription. By contrast, a single operator dictating raw intent directly into an AI mentor achieves a different order of leverage: spoken ideas are immediately structured into inspectable Markdown, targeted read-only diagnostics, or clean shell and Python code on disk while the train of thought is still active.</li>
+<li><strong>Wayland &amp; PipeWire Configuration Overrides (<code>~/.config/voxtype/config.toml</code>):</strong> Stock VoxType defaults to probing <code>wtype</code> first (which fails under GNOME Wayland and adds injection lag) and assumes US English spelling. On the S-R bench, three explicit overrides eliminate that friction: pinning <code>output.driver_order = [&quot;dotool&quot;]</code> (superseding the deprecated single <code>driver</code> key), locking capture to <code>device = &quot;pipewire&quot;</code> with <code>pre_roll_ms = 350</code> for wireless microphone wake-up, and maintaining a local British English replacement table alongside a post-processing spacing script (<code>fix-spacing.py</code>).</li>
+<li><strong>Toggle Cadence, Instant Service Recovery &amp; Diagnostic Method:</strong> Triggering <code>Super + D</code> with a single deliberate press-and-release prevents rapid double-taps from colliding with daemon initialization. If a rapid double-tap ever wedges the recording state, there is no need to reboot the machine—running <code>systemctl --user restart voxtype</code> resets the user-space daemon in two seconds. More broadly, this illustrates the S-R diagnostic habit: rather than treating desktop quirks as mysterious black-box failures, inspect the daemon journal (<code>journalctl --user -u voxtype</code>) and resolved schema (<code>voxtype config</code>), pin explicit overrides in plain text, and record the recovery recipe so future AI mentors can spot and resolve the trap immediately.</li>
+</ul>
+<h2>2. Hardware &amp; Peripherals Evaluation: Keyboards &amp; Motherboards</h2>
+<p>Running a serious Linux workstation is not like walking into a boutique showroom to buy a bath with gold-plated taps—where you pay a luxury premium for surface polish while the plumbing is sealed behind tiled walls. Linux is an honest working road with real engineering trade-offs and vendor traps, where verifying hardware before buying pays dividends for years:</p>
+<ul>
+<li><strong>Keyboard Cautionary Lesson (Corsair Hall-Effect Keyboard):</strong> Marketing claims of &quot;Linux compatibility&quot; do not always survive daily use. In practice, a Corsair Hall-effect keyboard proved unreliable on Linux, highlighting the risk of peripherals whose firmware, profiles, or reliability depend heavily on Windows-centric vendor ecosystems rather than clean, standards-compliant behavior.</li>
+<li><strong>Keyboard Benchmark Answer (Wooting Two HE):</strong> Across years of writing books, the physical keyboard was always central to the craft—yet coming to the <strong>Wooting Two HE</strong> is a recent step in that lineage. Despite never playing games and having no desire for a &quot;gaming&quot; keyboard, cross-filtering what gaming hardware engineers have built uncovered remarkable mechanical and Hall-effect precision. That exploration even included testing ideas such as dual-character legends or producing capitals without the Shift key—worth investigating, even if consciously set aside for a routine working keyboard. While it asks the user to learn a few technical setup steps up front (such as <code>udev</code> permissions and configuring actuation/profiles via Wootility on Linux), once configured it is both a deeply sophisticated engineering instrument and an effortless daily workhorse—particularly for readers stepping away from Windows equipment that simply has not performed for them. There is a real artistry in touch-typing itself—the cadence of fingers coming down across sustained writing—and a cautionary lesson in having previously bought an expensive keyboard that was only a modest step down in price yet failed in service. Spending slightly more for an instrument that holds up everywhere without letting you down proves far cheaper in practice than paying twice after a failure.</li>
+<li><strong>Budget-Conscious Keyboard Alternatives:</strong> Readers who do not wish to spend Wooting-level money up front do not need to feel locked out—a straightforward, standards-compliant mechanical keyboard (such as a basic Keychron or standard USB HID mechanical board with onboard or QMK/VIA support) will serve reliably on Linux.</li>
+<li><strong>Structural Rebuild Over Superficial Upgrades (ASUS/IGPU to MSI, Dedicated GPU, Non-Graphics CPU &amp; Heavier Cooling):</strong> A major lesson from this workstation&#x27;s own evolution is that meaningful expansion rarely comes from merely buying faster RAM or chasing headline clock speeds. The first version of this machine ran a processor with integrated graphics on an <strong>ASUS</strong> motherboard; rebuilding it around a dedicated graphics card meant replacing the ASUS board with an <strong>MSI</strong> motherboard, swapping to a straight non-graphics CPU (which unlocked full PCIe 4.0 x4 speed on the primary <code>M2_1</code> NVMe slot, while the secondary <code>M2_2</code> chipset slot operates at PCIe 3.0 x4), and fitting a higher-powered CPU cooling fan. While most readers will not want to spend across two full build stages, seeing what cutting corners on an initial integrated-graphics setup costs later clarifies how to leave genuine structural room for graphics, NVMe throughput, and thermal headroom.</li>
+<li><strong>Motherboard &amp; UEFI Firmware (MSI, Gigabyte, and ASUS):</strong> Standard dual-M.2 desktop motherboards are widely available across the major vendors, making them an ideal platform for separating a fast primary OS NVMe slot from a secondary Vault NVMe slot. Based on direct firsthand testing, <strong>ASUS</strong> proved finicky and unreliable on Linux, whereas <strong>MSI</strong>—while taking a little more effort to learn around its UEFI layout—proved deeply worthwhile and dependable in daily operation (and aligns with what AI mentors typically recommend for clean Linux stability). <strong>Gigabyte</strong>, based on broader research rather than direct bench experience, sits comfortably in the middle as a solid, reliable alternative.</li>
+</ul>
+<ul>
+<li><strong>Chassis / Case:</strong> NZXT H3 Flow (compact micro-ATX mesh airflow chassis—unobstructed front intake and clean cable routing without unnecessary RGB or proprietary hub overhead).</li>
+<li><strong>CPU Cooler:</strong> Arctic Freezer 36 (Deliberately chosen over the standard bundled cooler for tighter thermal control; holds Ryzen 5 5600 threads uniformly at 32°C (36°C package) in light operation with zero AIO pump-failure risk or proprietary RGB/fan software. Because this machine has the potential to run very heavy-duty AI searches, sustained compute demands make generous temperature safety margins essential.)</li>
+</ul>
+<h2>3. Guidance: Using Your AI Mentor to Evaluate Systems &amp; Value for Money</h2>
+<p>Slocock Revision is designed to be audited rather than taken on faith. Before spending money on new hardware—or overhauling a working desktop—newcomers can use their own AI mentor as an independent technical and financial sounding board:</p>
+<ol>
+<li><strong>Run a Baseline Reality Check First:</strong> Share the four-part S-R essay alongside your current machine&#x27;s hardware summary (<code>lscpu</code>, <code>lsblk</code>, <code>lspci</code>) with your AI mentor. Ask whether your existing PC can already support clean Root/Vault separation before buying anything new.</li>
+<li><strong>Evaluate Value for Money Where It Counts:</strong> If you decide to build or buy a dedicated Linux workstation, ask your AI mentor to distinguish between <em>reliability investments</em> and <em>diminishing-return luxuries</em>:</li>
+</ol>
+<p>   - <strong>High-value spend:</strong> A reputable power supply with verified wattage headroom, dual physical storage slots separating the OS Root from the Vault, Linux-friendly NVMe drives with native firmware updates, mainline-supported GPU/network chipsets, and dependable primary peripherals.</p>
+<p>   - <strong>Optional spend:</strong> Top-tier CPU/GPU tiers that exceed your actual daily workload.</p>
+<ol>
+<li><strong>Audit Workflow Friction Periodically:</strong> Use your AI mentor not only when something breaks, but to evaluate where time is being lost—whether in repetitive manual backups, unclear documentation, or input bottlenecks like typing vs. dictation—and refine small, reversible improvements (<em>Kaizen</em>) over time.</li>
+</ol>
+<h2>4. The Two-Stage AI Input Pipeline: Acoustic Capture &amp; Mentor Refinement</h2>
+<p>Choosing the right dictation engine—and separating raw speech capture from semantic editing—proved decisive in making voice-driven Linux work effortless:</p>
+<ul>
+<li><strong>Stage 1 — Evaluating Speech Recognition for Your Own Voice &amp; Region (e.g., NVIDIA Parakeet via VoxType):</strong> In Geoffrey Slocock&#x27;s own setup, <strong>NVIDIA Parakeet</strong> earned its place because it runs locally with near-instant responsiveness and handles <strong>UK English</strong> speech cadence accurately without cloud latency. However, speech recognition is inherently personal and regional: a reader speaking with an accent from the <strong>Republic of Ireland, South Africa, New Zealand</strong>, North America, or elsewhere may find a different acoustic model performs better on their voice. Treat Parakeet as a concrete example of the <em>criteria</em> to evaluate—local latency, offline privacy, GPU/CPU footprint, and real-world accuracy on your own natural speech—and consult your AI mentor to benchmark the strongest current models for your specific accent and hardware.</li>
+<li><strong>Stage 2 — Semantic Refinement (The AI Mentor as Polishing &amp; Structuring Layer):</strong> Rather than asking the speech recognizer to produce publication-ready punctuation and formatting on the first pass, feeding raw VoxType transcripts directly into an AI mentor provides a second-stage reasoning layer—resolving phonetic slips, trimming spoken false starts, and converting raw intent straight into clean Markdown and tested code.</li>
+<li><strong>Why Separating the Stages Works:</strong> Trying to dictate formatting and punctuation aloud drags human thought back down to keyboard speed. Letting local ASR handle fast acoustic capture while the AI mentor handles structural refinement preserves uninterrupted momentum from idea to finished artifact.</li>
+</ul>
+<p>Just as importantly, a plain-text bench makes room for the inevitable rough edges of acoustic capture and machine output—homophone slips, garbled syllables, or an occasional piece of clumsy phrasing thrown back at you in mid-thought. When everything lives in simple, inspectable files under your own eyes rather than locked inside a fragile black box, those glitches are harmless: you laugh at the misfire, fix the line in seconds, and keep moving without the system ever tripping over itself.</p>
+<h2>5. Periodic Marketplace Scouting &amp; Update Discipline</h2>
+<p>No toolchain stays optimal forever. Open-source Linux packages, local speech models, kernel drivers, and desktop utilities evolve rapidly—and an important part of the S-R habit is checking back periodically rather than freezing a setup in amber or chasing every shiny release blindly:</p>
+<ul>
+<li><strong>Scheduled Horizon Checks With Your AI Mentor:</strong> Every few months, ask your AI mentor to survey the current Linux landscape for mature improvements in key areas (such as newer local ASR models, Wayland tray utilities, or kernel hardware support) and compare them honestly against what is already working on your machine.</li>
+<li><strong>Evidence-Based Upgrades Over Churn:</strong> Never replace a proven, daily-driver component simply because a newer package exists. Test candidates in an isolated experimental run first, verify that they solve a real bottleneck or improve reliability, and promote them to your durable core only after they earn their keep.</li>
+</ul>
+<h2>6. Geoffrey Slocock&#x27;s Exact Build &amp; Reference Bill of Materials</h2>
+<p>To give newcomers a concrete, reproducible reference point rather than abstract advice, below is the exact workstation configuration used to develop and run Slocock Revision—along with one important field substitution where real-world Linux testing uncovered a vendor firmware trap.</p>
+<blockquote><p><strong>Important Field Substitution (Primary NVMe Drive):</strong> Geoffrey&#x27;s machine originally shipped with an <strong>Acer SSD MA200 512GB</strong> in the primary M.2 slot (<code>nvme0n1</code>). Field testing revealed that firmware updates for the Acer MA200 are locked behind a Windows-only utility, making it unsuitable for a self-contained Linux workstation. In the reference Bill of Materials below, it is replaced with a <strong>Kingston NV3</strong> (or <strong>Crucial / Samsung</strong> equivalent) that supports standard Linux <code>nvme-cli</code> / <code>fwupd</code> maintenance without requiring Windows.</p></blockquote>
+<table>
+<tr><th>Role</th><th>Exact Component</th><th>Amazon UK (<code>amazon.co.uk</code>) Listing</th><th>Amazon US (<code>amazon.com</code>) Listing</th><th>Linux Engineering Notes</th></tr>
+<tr><td><strong>Motherboard</strong></td><td><strong>MSI B550M PRO-VDH WIFI</strong> (<code>MS-7C95</code>, Micro-ATX, AM4)</td><td>Search: <code>MSI B550M PRO-VDH WIFI Motherboard</code></td><td>Search: <code>MSI B550M PRO-VDH WIFI Micro ATX Motherboard</code></td><td>Dual M.2 slots (<code>M2_1</code> CPU PCIe 4.0 x4 + <code>M2_2</code> chipset PCIe 3.0 x4), solid Linux stability, clean UEFI once learned.</td></tr>
+<tr><td><strong>Processor (CPU)</strong></td><td><strong>AMD Ryzen 5 5600</strong> (6-Core / 12-Thread, AM4)</td><td>Search: <code>AMD Ryzen 5 5600 Processor</code></td><td>Search: <code>AMD Ryzen 5 5600 6-Core Processor</code></td><td>Cool-running, high value-for-money, ample multi-core headroom for local ASR and desktop workloads.</td></tr>
+<tr><td><strong>CPU Cooler</strong></td><td><strong>Arctic Freezer 36</strong> (Dual-Fan Push-Pull Air Tower)</td><td>Search: <code>Arctic Freezer 36 CPU Cooler</code></td><td>Search: <code>Arctic Freezer 36 CPU Air Cooler</code></td><td>Deliberately chosen over the standard bundled cooler for tighter thermal control; holds Ryzen 5 5600 threads uniformly at 32°C (36°C package) in light operation with zero AIO pump-failure risk or proprietary RGB/fan software. Because this machine has the potential to run very heavy-duty AI searches, sustained compute demands make generous temperature safety margins essential.</td></tr>
+<tr><td><strong>Power Supply (PSU)</strong></td><td><strong>MSI MAG A550BN</strong> (550W, 80 Plus Bronze, 12V Single-Rail, DC-to-DC, 120mm Fan, Non-Modular, Sleeved Cables, ATX, UK Power Cord)</td><td>Search: <code>MSI MAG A550BN 550W ATX PSU</code></td><td>Search: <code>MSI MAG A550BN Bronze PSU</code></td><td>Verified for this build&#x27;s power envelope; builders must always verify their own total system wattage and rail requirements against PSU capacity.</td></tr>
+<tr><td><strong>Memory (RAM)</strong></td><td><strong>16 GB DDR4-3200</strong> (2 × 8 GB Dual-Channel)</td><td>Search: <code>16GB DDR4 3200MHz Desktop RAM 2x8GB</code></td><td>Search: <code>16GB DDR4 3200MHz CL16 Desktop RAM 2x8GB</code></td><td>Reliable dual-channel baseline; upgradeable to 32 GB+ across the board&#x27;s 4 DIMM slots if running larger local models.</td></tr>
+<tr><td><strong>Graphics (GPU)</strong></td><td><strong>NVIDIA GeForce RTX 3060</strong> (12 GB VRAM recommended)</td><td>Search: <code>NVIDIA GeForce RTX 3060 12GB Graphics Card</code></td><td>Search: <code>NVIDIA GeForce RTX 3060 12GB Graphics Card</code></td><td>Hardware acceleration for local speech models (Parakeet) and smooth multi-monitor desktop rendering.</td></tr>
+<tr><td><strong>NVMe #1 (OS Root <code>/</code>)</strong></td><td><strong>Kingston NV3 500GB / 1TB PCIe 4.0 NVMe</strong> <em>(replaces Acer MA200)</em></td><td>Search: <code>Kingston NV3 1TB M.2 NVMe SSD</code></td><td>Search: <code>Kingston NV3 1TB M.2 2280 NVMe SSD</code></td><td>Installed in primary CPU-wired <code>M2_1</code> slot running at full <strong>PCIe 4.0 x4</strong> for <code>/</code> root; avoids the Windows-only firmware updater trap of the Acer MA200.</td></tr>
+<tr><td><strong>NVMe #2 (Vault 1 &amp; 2)</strong></td><td><strong>1TB PCIe 3.0 NVMe</strong> <em>(e.g. Kingston NV2 / Crucial P3, or PCIe 4.0 drive operating at PCIe 3.0 x4)</em></td><td>Search: <code>Crucial P3 1TB PCIe 3.0 M.2 NVMe SSD</code></td><td>Search: <code>Crucial P3 1TB PCIe 3.0 M.2 2280 NVMe SSD</code></td><td>Installed in secondary chipset-wired <code>M2_2</code> slot (<strong>PCIe 3.0 x4</strong> limit per motherboard/CPU spec); physically isolates <strong>Vault 1 (<code>ext4</code>)</strong> and <strong>Vault 2 (<code>VFAT</code>)</strong> from the OS root drive.</td></tr>
+<tr><td><strong>Chassis / Case</strong></td><td><strong>NZXT H3 Flow</strong> (Compact Micro-ATX Mesh Airflow)</td><td>Search: <code>NZXT H3 Flow Micro ATX Case</code></td><td>Search: <code>NZXT H3 Flow Micro-ATX Case</code></td><td>High-airflow front mesh tailored to Micro-ATX boards (<code>MSI B550M PRO-VDH WIFI</code>) with clean cable routing and no proprietary software overhead.</td></tr>
+<tr><td><strong>Keyboard</strong></td><td><strong>Wooting Two HE</strong> (Full-Size Hall-Effect Analog)</td><td>Buy direct from <code>wooting.io</code> (or search <code>Wooting Two HE</code> on <code>amazon.co.uk</code>—watch for 3rd-party markups)</td><td>Buy direct from <code>wooting.io</code> (or search <code>Wooting Two HE</code> on <code>amazon.com</code>—watch for 3rd-party markups)</td><td>Gold-standard Linux keyboard after one-time <code>udev</code> setup; direct purchase from Wooting avoids third-party marketplace price inflation.</td></tr>
+</table>
+<p><em>(Note: Pair this build with a reputable <strong>550W–650W 80+ Bronze/Gold ATX Power Supply</strong> from Corsair, Seasonic, or be quiet!—never skimp on PSU quality.)</em></p>
+<hr>
+<h3>Live Thermal &amp; System Telemetry (<code>btop</code>)</h3>
+<p>!<a href="assets/btop-telemetry.png">Live btop system telemetry showing Ryzen 5 5600 cores at 32°C, package at 36°C, GPU at 39°C, and slocock-vault-2 mounted</a></p>
+<p><em>Empirical baseline captured after 3 hours 26 minutes of uptime: all twelve Ryzen 5 5600 threads (C0–C11) holding steady at <strong>32°C</strong> (<strong>36°C</strong> package) under the Arctic Freezer 36 air tower, GPU at <strong>39°C</strong> (22.2W), and <code>slocock-vault-2</code> mounted cleanly alongside the root filesystem. Because this machine has the potential to run very heavy-duty AI searches, sustained compute demands make generous temperature safety margins essential.</em></p>
+<hr>
+<h2>Afterthought: The Bird on the Bust of Pallas</h2>
+<p>In Edgar Allan Poe&#x27;s <em>The Raven</em>, a solitary scholar sits late at night among &quot;many a quaint and curious volume of forgotten lore&quot; until an articulate, uncanny presence perches above his study door—part companion, part adversary, an alternate soul that provokes him into testing his deepest thoughts aloud.</p>
+<blockquote><p><em>&quot;Once upon a midnight dreary, while I pondered, weak and weary,</em></p></blockquote>
+<blockquote><p><em>Over many a quaint and curious volume of forgotten lore—</em></p></blockquote>
+<blockquote><p><em>While I nodded, nearly napping, suddenly there came a tapping,</em></p></blockquote>
+<blockquote><p><em>As of some one gently rapping, rapping at my chamber door.&quot;</em></p></blockquote>
+<p>Readers who want to read every stanza in full can search for the complete text of Edgar Allan Poe&#x27;s <em>The Raven</em> on the internet, and listen to an authoritative spoken reading via <a href="http://www.youtube.com/watch?v=BefliMlEzZ8">The Raven (Christopher Lee)</a>.</p>
+<p>Real ravens, of course, are far more than solemn omens. Like a clever household cat that pinches meat from an unguarded plate one day and fish the next, they are cheeky, independent creatures that become genuine soulmates—we smile at their mischief, keep a lid on the plate when we must, and never stop liking them for simply being what they are.</p>
+<p>Few of us will ever have a talking raven land in our chamber, yet anyone sitting at a desk today can summon an intelligent, tireless colleague onto the screen. Where Poe&#x27;s narrator surrenders his agency to a single fatalistic refrain, a sovereign plain-text bench keeps the human author firmly at the lamp—welcoming a non-human soulmate onto the desk, enjoying the late-night company and sparring, and ensuring the final word always belongs to the writer.</p>
+  
+<hr>
+    <h2>Choosing Between Local Enhancements, Upstream Outreach, Other Packages, and a Custom Package</h2>
+<p>When addressing workflow friction—such as accidental double-taps, missed audio cues, or audio/input resets—four paths are available:</p>
+<ol>
+  <li><strong>Local / decoupled enhancements:</strong> Keep the hotkey trigger direct (<code>voxtype record toggle</code>), use a passive observer (<code>voxtype-doubletap-watchdog.service</code>) for <code>complete.oga</code> and <code>dialog-warning.oga</code> cues, and place <code>[*]</code> recovery actions in <code>slocock-tray</code> backed by scripts stored persistently (such as on Vault 2 / <code>/mnt/slocock-vault-2</code>) so partition resets do not erase them.</li>
+  <li><strong>Engaging upstream developers:</strong> Treat upstream contact as a way to share well-tested observations and edge cases—such as distinguishing genuine double-taps from modifier-key hold timeouts or rapid toggle loops—once local behavior is clear, rather than waiting on external changes before improving daily usability.</li>
+  <li><strong>Alternative packages:</strong> Compare other voice-to-text, hotkey, or text-injection tools only when current components fail a core requirement; avoid swapping out a working <code>pipewire</code> + <code>parakeet</code> (GGUF) + <code>dotool</code> stack for marginal gains or unfamiliar Wayland edge cases.</li>
+  <li><strong>A dedicated custom package:</strong> Reserve building a standalone package for workflows that have proven their value over time and benefit from repeatable packaging across machines or partitions (<code>Experimental 1/2/3</code>), rather than locking in assumptions early.</li>
+</ol>
+<p><em>Rule of thumb:</em> Start with the lightest decoupled local solution that preserves a clean rollback path, gather real evidence from logs and daily use, and only package or propose broader changes once the pattern is proven.</p>
+
+<p><strong>Tray Recovery Submenu &amp; Reboot Fallback:</strong> If the <code>[*]</code> Emergency Recovery submenu ever drops out of the tray dropdown after a package reinstall or session glitch, first verify that <code>/usr/bin/slocock-revision-tray</code> matches <code>~/slocock-revision/slocock-revision-tray</code> so an older binary is not being launched. Once the script on disk is confirmed current, either restart the tray process or perform a <strong>clean system reboot</strong> as a reliable fallback to reinitialize the desktop session and autostart entry.</p>
+
+        <aside class="sr-medallion sr-medallion-t1" aria-label="Tier I Field Medallion">
+      <button type="button" class="sr-medallion-zoom-btn" id="srMedallionZoomBtn" aria-label="Enlarge IMG">Enlarge IMG</button>
+      <img src="assets/slocock-revision-medallion.jpg" alt="Slocock Revision — Tier I Field Medallion" class="sr-medallion-img" id="srMedallionThumb">
+      <div class="sr-medallion-head"><span class="sr-medallion-monogram">S–R · Tier I · Field Medallion</span></div>
+      <p style="margin:0;">Practical field notes, Wayland quirks, and live recovery trials—recorded along the route where working fixes matter most.</p>
+    </aside>
+  </article>
+  <footer class="sr-signature-cartouche" aria-label="Author Attribution">
+      <div class="sr-medallion-badge" aria-hidden="true">S–R</div>
+      <div class="sr-signature-text">
+        <p class="sr-signature-title">Slocock Revision</p>
+        <p class="sr-signature-meta">
+          Crafted in Brentwood, UK &bull; Packaged &amp; Maintained via <code>slocock-tray</code>
+        </p>
+      </div>
+</footer>
+</div>
+
+<dialog id="bench-lightbox" style="max-width:90vw;max-height:90vh;border:1px solid #cbd5e1;border-radius:8px;padding:1rem;background:#ffffff;color:#0f172a;box-shadow:0 16px 40px rgba(15,23,42,0.35);">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:0.75rem;">
+    <span id="bench-lightbox-caption" style="font-size:0.9rem;color:#1e293b;font-weight:500;"></span>
+    <button type="button" onclick="document.getElementById('bench-lightbox').close()" style="background:#e2e8f0;color:#1e293b;border:1px solid #cbd5e1;border-radius:4px;padding:0.25rem 0.65rem;cursor:pointer;font-size:0.8rem;">Close</button>
+  </div>
+  <img id="bench-lightbox-img" src="" alt="" style="max-width:84vw;max-height:75vh;object-fit:contain;display:block;margin:0 auto;border-radius:4px;">
+</dialog>
+<script>
+function openBenchLightbox(src, captionText) {
+  var dlg = document.getElementById("bench-lightbox");
+  var img = document.getElementById("bench-lightbox-img");
+  var cap = document.getElementById("bench-lightbox-caption");
+  if (!dlg || !img) return;
+  img.src = src;
+  img.alt = captionText || "";
+  if (cap) {
+    cap.textContent = captionText || "";
+    if (src && src.indexOf("workspace-setup") !== -1) {
+      var noteLink = document.createElement("a");
+      noteLink.href = "#hardware-items-popup";
+      noteLink.textContent = "Mic & mouse notes";
+      noteLink.style.cssText = "margin-left:0.65rem;font-size:0.84rem;color:#0f172a;text-decoration:underline;white-space:nowrap;";
+      noteLink.onclick = function(e) {
+        e.preventDefault();
+        var p = document.getElementById("hardware-items-popup");
+        if (p && typeof p.showModal === "function") p.showModal();
+      };
+      cap.appendChild(noteLink);
+    }
+  }
+  if (typeof dlg.showModal === "function") {
+    dlg.showModal();
+  } else {
+    dlg.setAttribute("open", "");
+  }
+}
+function toggleBenchStrip(show) {
+  var strip = document.getElementById("sr-visual-bench");
+  var reopen = document.getElementById("sr-visual-bench-reopen");
+  if (strip) strip.style.display = show ? "" : "none";
+  if (reopen) reopen.style.display = show ? "none" : "";
+}
+(function() {
+  var dlg = document.getElementById("bench-lightbox");
+  if (!dlg) return;
+  dlg.addEventListener("click", function(e) {
+    if (e.target === dlg) {
+      if (typeof dlg.close === "function") dlg.close();
+      dlg.removeAttribute("open");
+    }
+  });
+  dlg.addEventListener("cancel", function(e) {
+    e.preventDefault();
+    if (typeof dlg.close === "function") dlg.close();
+    dlg.removeAttribute("open");
+  });
+})();
+</script>
+
+<dialog id="hardware-items-popup" style="max-width:480px;width:90vw;border:1px solid #cbd5e1;border-radius:8px;padding:1.1rem 1.25rem;background:#ffffff;color:#0f172a;box-shadow:0 12px 32px rgba(15,23,42,0.25);">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.65rem;">
+    <strong style="font-size:0.95rem;">Workstation Items on Display</strong>
+    <button type="button" onclick="document.getElementById('hardware-items-popup').close()" style="background:#e2e8f0;color:#1e293b;border:1px solid #cbd5e1;border-radius:4px;padding:0.2rem 0.55rem;cursor:pointer;font-size:0.78rem;">Close</button>
+  </div>
+  <p style="margin:0 0 0.6rem;font-size:0.86rem;line-height:1.45;color:#334155;"><strong>Wireless Microphone Kit:</strong> Compact clip-on/desktop wireless mic setup kept at hand on the desk for quick voice notes and dictation without cable clutter.</p>
+  <p style="margin:0;font-size:0.86rem;line-height:1.45;color:#334155;"><strong>Logitech MX Ergo S Trackball:</strong> Angled thumb trackball mouse used to reduce wrist strain and keep pointer movement stationary in a tight desk footprint alongside the keyboard and display.</p>
+</dialog>
+
+<div class="sr-medallion-modal" id="srMedallionModal" role="dialog" aria-modal="true" aria-label="Enlarged Medallion View">
+  <div class="sr-medallion-modal-card">
+    <button type="button" class="sr-medallion-modal-close" id="srMedallionCloseBtn" aria-label="Close enlarged medallion">&times;</button>
+    <div class="sr-medallion-head"><span class="sr-medallion-monogram">Slocock Revision &middot; Tier I Field Medallion</span></div>
+    <img src="assets/slocock-revision-medallion.jpg" alt="Slocock Revision — Tier I Field Medallion (Enlarged)">
+  </div>
+</div>
+<script>
+(function() {
+  var btn = document.getElementById("srMedallionZoomBtn");
+  var thumb = document.getElementById("srMedallionThumb");
+  var modal = document.getElementById("srMedallionModal");
+  var closeBtn = document.getElementById("srMedallionCloseBtn");
+  if (!modal) return;
+  function openModal(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    modal.classList.add("is-open");
+  }
+  function closeModal(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    modal.classList.remove("is-open");
+  }
+  if (btn) btn.addEventListener("click", openModal);
+  if (thumb) thumb.addEventListener("click", openModal);
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e) {
+    if (e.target === modal) closeModal(e);
+  });
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") closeModal(e);
+  });
+})();
+</script>

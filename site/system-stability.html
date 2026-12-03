@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S-R | Assessing Linux System Stability — Case Study</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&amp;family=Playfair+Display:wght@800;900&amp;display=swap">
+  <link rel="stylesheet" href="sr-portal.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" href="favicon.ico">
+  <style>
+    .sr-callout-note {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background: var(--sr-surface);
+      border-left: 4px solid var(--sr-accent);
+      border-radius: 0 6px 6px 0;
+    }
+    .sr-callout-note h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body style="background:#e2e8f0;margin:0;padding:1.5rem 0;">
+<div id="sr-portal">
+  <div class="sr-banner" style="padding:0;overflow:hidden;">
+    <img src="assets/master-header.jpg" alt="S-R Master Header Banner — Raven perched upon a classical bust with calipers and architectural drafting instruments" style="width:100%;height:auto;display:block;border-bottom:2px solid #1e293b;">
+    <div style="padding:1rem 1.5rem;">
+      <div class="sr-banner-title">S-R | SLOCOCK RESTORATION &amp; REVISION SYSTEM</div>
+      <p class="sr-banner-sub">Workstation Architecture, Vault 2 Discipline &amp; Field Notes</p>
+    </div>
+  </div>
+
+  <nav class="sr-nav" aria-label="Primary Navigation">
+    <a href="master.html">Master Index</a>
+    <a href="index.html">Overview (README)</a>
+    <a href="vault-specification.html">Vault Specification</a>
+    <a href="essay-1.html">Essay I: Core</a>
+    <a href="essay-2.html">Essay II: Tracks &amp; Bridge</a>
+    <a href="essay-3.html">Essay III: Kaizen</a>
+    <a href="essay-4.html">Essay IV: Hardware &amp; Rescue</a>
+    <a href="essay-5.html">Essay V: Poe &amp; The Raven</a>
+    <a href="essay-6.html">Essay VI: Toolmaker’s Paradox</a>
+    <a href="evaluation.html">Evaluation &amp; Field Notes</a>
+    <a href="system-stability.html" class="sr-active">System Stability</a>
+  </nav>
+
+  <article class="sr-content">
+    <h1>Assessing Linux System Stability: A Samsung TV Boot Case Study</h1>
+    <p class="sr-lead">How four read-only diagnostic commands—paired with a Large Language Model helper—separate a harmless console quirk from a genuine system fault.</p>
+
+    <section>
+      <h2>Verifying the Fundamentals First</h2>
+      <p>
+        When a red <code>[FAILED]</code> line flashes past on screen right after GRUB loads the kernel, it is easy to assume the workstation is compromised—much like stopping by the roadside in Jacques Tati's <em>Trafic</em> to dismantle a working vehicle instead of checking the gauges and pressing onward toward the exhibition.
+      </p>
+      <p>
+        Running a brief set of read-only checks establishes whether the kernel log, disk space, memory headroom, and background services are sound before touching any configuration files.
+      </p>
+    </section>
+
+    <section>
+      <h2>The Four-Command Health Check</h2>
+      <p>
+        Run these four read-only commands in a terminal and share the output with an LLM helper to interpret any unfamiliar lines:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th>Command</th>
+            <th>What Healthy Looks Like</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Failed Units</strong></td>
+            <td><code>systemctl --failed</code></td>
+            <td><code>0 loaded units listed</code>, or only non-critical cosmetic units.</td>
+          </tr>
+          <tr>
+            <td><strong>Boot Errors</strong></td>
+            <td><code>journalctl -p err -b --no-pager</code></td>
+            <td>No recurring disk, filesystem, kernel panic, or display driver errors.</td>
+          </tr>
+          <tr>
+            <td><strong>Disk Space</strong></td>
+            <td><code>df -h / /home</code></td>
+            <td>Comfortable free space (for example, 20% used / 164 GB free on NVMe) so logs and sessions never stall.</td>
+          </tr>
+          <tr>
+            <td><strong>Memory &amp; Swap</strong></td>
+            <td><code>free -h</code></td>
+            <td>Ample <code>available</code> RAM and little or zero swap usage under normal load.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Worked Example: Geoffrey Slocock's Samsung TV Setup</h2>
+      <p>
+        In Geoffrey Slocock's Ubuntu setup—connected to a large-screen Samsung television—a startup unit (<code>tty-large-font.service</code>) attempted to apply an oversized font (<code>Arabic-DejaVu59x32.psf.gz</code>, and later <code>Uni2-TerminusBold32x16.psf.gz</code>) across <code>/dev/tty[1-6]</code> for across-the-room legibility.
+      </p>
+      <p>
+        Checking <code>systemctl --failed</code>, <code>journalctl -p err -b --no-pager</code>, <code>df -h / /home</code> (80% free space on <code>/dev/nvme0n1p3</code>), and <code>free -h</code> (9.6 GiB available out of 15 GiB, 0 B swap used) confirmed that core stability was intact. Inspecting the unit directly showed why it failed:
+      </p>
+      <pre><code>systemctl status tty-large-font.service --no-pager
+# setfont: ERROR kdfontop.c:212 put_font_kdfontop: Unable to load such font with such kernel version</code></pre>
+      <p>
+        Although connecting a PC to a Samsung TV over HDMI and sizing raw virtual-terminal fonts is an edge case, consulting an LLM helper clarified what mattered: raw text terminals (<code>TTY1</code>–<code>TTY6</code>) sit apart from the graphical desktop and kernel, so the rejected font size posed no crash risk.
+      </p>
+    </section>
+
+    <section>
+      <h2>Clearing the Boot Notice</h2>
+      <p>
+        Because the graphical desktop already handles display scaling on the television cleanly, disabling the failing helper unit and clearing its failed state removed the startup warning immediately:
+      </p>
+      <pre><code>sudo systemctl disable --now tty-large-font.service
+sudo systemctl reset-failed tty-large-font.service</code></pre>
+
+      <div class="sr-callout-note">
+        <h3>Field Note</h3>
+        <p>
+          Keep a clean record of read-only checks, targeted service fixes, and existing partial backups (such as <code>_archive</code> and timestamped backup folders) so recovery points remain clear alongside your site documentation.
+        </p>
+      </div>
+    </section>
+
+    <figure class="sr-brentwood-card" style="margin:1.5rem 0;padding:0.9rem 1rem;border:1px solid #c8b693;background:#f7f1e3;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.06);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.6rem;flex-wrap:wrap;">
+        <span style="font-weight:700;letter-spacing:0.04em;color:#3b2d1f;font-size:0.92rem;">SLOCOCK REVISION &mdash; ONWARD FROM BRENTWOOD</span>
+        <button type="button" id="srBrentwoodZoomBtn" aria-label="Enlarge IMG" style="padding:0.3rem 0.65rem;border:1px solid #5c4632;background:#fffaf0;color:#2c1e12;border-radius:4px;cursor:pointer;font-size:0.82rem;font-weight:600;">Enlarge IMG</button>
+      </div>
+      <img id="srBrentwoodThumb" src="assets/slocock-brentwood-signpost.jpg" alt="Watercolour illustration of Geoffrey Slocock and a black-and-white cat walking along a country lane past Brentwood High Street and a wooden signpost pointing toward London and Onward from Brentwood" style="display:block;width:100%;height:auto;border-radius:4px;border:1px solid #b5a17d;cursor:zoom-in;">
+      <figcaption style="margin-top:0.65rem;font-size:0.9rem;line-height:1.55;color:#3d2f22;">
+        <strong>Onward from Brentwood:</strong> <em>Armed with a fresh cup of coffee, a well-worn rucksack, and a sense of curiosity&mdash;thank you for walking part of the way with me.</em>
+      </figcaption>
+    </figure>
+
+    <div id="srBrentwoodModal" role="dialog" aria-modal="true" aria-label="Enlarged Onward from Brentwood Illustration" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.82);padding:1.25rem;align-items:center;justify-content:center;">
+      <div style="position:relative;max-width:960px;width:100%;max-height:90vh;overflow:auto;background:#f7f1e3;color:#2c1e12;border:2px solid #8c7355;border-radius:8px;padding:1rem;">
+        <button type="button" id="srBrentwoodCloseBtn" aria-label="Close enlarged image" style="position:sticky;top:0;float:right;padding:0.2rem 0.55rem;border:1px solid #5c4632;background:#fffaf0;color:#2c1e12;border-radius:4px;cursor:pointer;font-weight:700;">&times;</button>
+        <p style="margin:0 0 0.6rem;font-weight:700;">Slocock Revision &mdash; Onward from Brentwood</p>
+        <img src="assets/slocock-brentwood-signpost.jpg" alt="Slocock Revision — Onward from Brentwood (Enlarged)" style="display:block;width:100%;height:auto;border-radius:4px;">
+        <p style="margin:0.6rem 0 0;font-size:0.84rem;color:#4a3928;">Click outside, press Esc, or select &times; to close.</p>
+      </div>
+    </div>
+    <script>
+    (function() {
+      var modal = document.getElementById('srBrentwoodModal');
+      var openBtn = document.getElementById('srBrentwoodZoomBtn');
+      var thumb = document.getElementById('srBrentwoodThumb');
+      var closeBtn = document.getElementById('srBrentwoodCloseBtn');
+      if (!modal || !openBtn || !thumb || !closeBtn) return;
+      function openModal() { modal.style.display = 'flex'; }
+      function closeModal() { modal.style.display = 'none'; }
+      openBtn.addEventListener('click', openModal);
+      thumb.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+    })();
+    </script>
+  </article>
+
+  <footer class="sr-signature-cartouche" aria-label="Author Attribution">
+    <div class="sr-medallion-badge" aria-hidden="true">S–R</div>
+    <div class="sr-signature-text">
+      <p class="sr-signature-title">Slocock Revision</p>
+      <p class="sr-signature-meta">
+        Crafted in Brentwood, UK &bull; Packaged &amp; Maintained via <code>slocock-tray</code>
+      </p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

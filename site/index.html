@@ -1,0 +1,375 @@
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+<style>
+#sr-portal {
+  --sr-bg: #ffffff;
+  --sr-surface: #f8fafc;
+  --sr-border: #cbd5e1;
+  --sr-text: #1e293b;
+  --sr-muted: #475569;
+  --sr-accent: #041e42;
+  --sr-link: #9e1b2c;
+  --sr-warn-bg: #fef3c7;
+  --sr-warn-border: #c8102e;
+  font-family: "Merriweather", Georgia, "Palatino Linotype", "Liberation Serif", "DejaVu Serif", serif;
+  color: var(--sr-text);
+  background: var(--sr-bg);
+  line-height: 1.65;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+  box-sizing: border-box;
+}
+#sr-portal *, #sr-portal *::before, #sr-portal *::after { box-sizing: inherit; }
+#sr-portal .sr-banner { background: var(--sr-accent); color: #f8fafc; padding: 1.25rem 1.5rem; border-radius: 6px; margin-bottom: 1.25rem; }
+#sr-portal .sr-banner-sub { margin: 0; font-size: 0.92rem; color: #cbd5e1; }
+#sr-portal .sr-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; padding: 0.7rem 1rem 0.85rem; background: #041e42; border-top: 1px solid #334155; border-radius: 0; margin: 0; }
+#sr-portal .sr-nav a { text-decoration: none; color: #cbd5e1; font-size: 0.88rem; font-weight: 600; padding: 0.35rem 0.7rem; border-radius: 4px; border: 1px solid transparent; transition: background 0.15s ease, color 0.15s ease; }
+#sr-portal .sr-nav a:hover { background: #1e293b; color: #ffffff; border-color: #475569; }
+#sr-portal .sr-nav a.sr-active { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
+#sr-portal .sr-banner-title, #sr-portal h1, #sr-portal h2, #sr-portal h3 { font-family: "Playfair Display", "Merriweather", Georgia, "Palatino Linotype", "Liberation Serif", serif; color: var(--sr-accent); margin-top: 1.6rem; margin-bottom: 0.6rem; line-height: 1.3; }
+#sr-portal .sr-banner-title { font-family: "Playfair Display", Georgia, "Palatino Linotype", "Liberation Serif", serif; margin: 0 0 0.25rem 0; font-size: 1.35rem; font-weight: 900; letter-spacing: 0.02em; color: #f8fafc; }
+#sr-portal h1 { font-size: 1.6rem; border-bottom: 2px solid var(--sr-border); padding-bottom: 0.4rem; }
+#sr-portal h2 { font-size: 1.25rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.25rem; }
+#sr-portal p, #sr-portal ul, #sr-portal ol { margin: 0 0 1rem 0; }
+#sr-portal ul, #sr-portal ol { padding-left: 1.4rem; }
+#sr-portal li { margin-bottom: 0.35rem; }
+#sr-portal a { color: var(--sr-link); }
+#sr-portal code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88em; background: #f1f5f9; padding: 0.12rem 0.35rem; border-radius: 3px; border: 1px solid #e2e8f0; }
+#sr-portal pre { background: #041e42; color: #f8fafc; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 0 0 1.25rem 0; }
+#sr-portal pre code { background: transparent; border: none; color: inherit; padding: 0; }
+#sr-portal table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem 0; font-size: 0.93rem; }
+#sr-portal th, #sr-portal td { border: 1px solid var(--sr-border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+#sr-portal th { background: var(--sr-surface); font-weight: 700; color: var(--sr-accent); }
+#sr-portal blockquote { margin: 1rem 0; padding: 0.75rem 1rem; border-left: 4px solid var(--sr-accent); background: var(--sr-surface); color: var(--sr-muted); }
+#sr-portal mark.sr-usb-flag { background: var(--sr-warn-bg); border: 1px solid var(--sr-warn-border); color: #92400e; padding: 0.05rem 0.3rem; border-radius: 3px; font-weight: 700; }
+
+
+#sr-portal .sr-content ul {
+  list-style: none;
+  padding-left: 0.25rem;
+}
+#sr-portal .sr-content ul > li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 0.55rem;
+}
+#sr-portal .sr-content ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 13px;
+  height: 15px;
+  background-repeat: no-repeat;
+  background-size: 13px 15px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='15' viewBox='0 0 24 28' fill='none' stroke='%230f172a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2C8.5 2 6.5 4.8 6.5 8.5c0 2.5-2.5 5.5-2.5 9.5 0 4 3.5 6.5 8 6.5s8-2.5 8-6.5c0-4-2.5-7-2.5-9.5C17.5 4.8 15.5 2 12 2z'/%3E%3Cpath d='M9.5 11.5c0 3 1 6.5 2.5 6.5s2.5-3.5 2.5-6.5' stroke-width='1.5'/%3E%3Cpath d='M11 7.5l1 1.5 1-1.5' fill='%230f172a'/%3E%3Cpath d='M8.5 24.5l-1.5 1.5M15.5 24.5l1.5 1.5'/%3E%3C/svg%3E");
+}
+
+#sr-portal .sr-signature-cartouche {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0 0.5rem;
+  padding: 1rem 1.5rem;
+  background-color: #041e42;
+  color: #f7edd4;
+  border: 1px solid #c8102e;
+  border-radius: 8px;
+}
+#sr-portal .sr-medallion-badge {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 2px solid #c8102e;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #f7edd4;
+  flex-shrink: 0;
+}
+#sr-portal .sr-signature-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #f7edd4;
+}
+#sr-portal .sr-signature-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: #f7edd4;
+  opacity: 0.92;
+}
+#sr-portal .sr-signature-cartouche code {
+  background-color: rgba(247, 237, 212, 0.14);
+  color: #f7edd4;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+</style>
+<div id="sr-portal">
+  <div class="sr-banner" style="padding:0;overflow:hidden;">
+    <img src="assets/master-header.jpg" alt="S-R Master Header Banner — Raven perched upon a classical bust with calipers and architectural drafting instruments" style="width:100%;height:auto;display:block;border-bottom:2px solid #1e293b;">
+    <div style="padding:1rem 1.5rem 0.85rem;text-align:center;">
+      <div class="sr-banner-title" style="display:flex;align-items:center;justify-content:center;text-align:center;margin:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="42" height="42" style="vertical-align:middle;margin-right:0.75rem;flex-shrink:0;" aria-hidden="true">
+  <rect x="1" y="1" width="62" height="62" rx="12" ry="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g class="sr-gear-ring" fill="#0f172a">
+    <rect x="29" y="7" width="6" height="7" rx="1.2"/>
+    <rect x="29" y="50" width="6" height="7" rx="1.2"/>
+    <rect x="7" y="29" width="7" height="6" rx="1.2"/>
+    <rect x="50" y="29" width="7" height="6" rx="1.2"/>
+    <rect x="29" y="7" width="6" height="7" rx="1.2" transform="rotate(45 32 32)"/>
+    <rect x="29" y="50" width="6" height="7" rx="1.2" transform="rotate(45 32 32)"/>
+    <rect x="7" y="29" width="7" height="6" rx="1.2" transform="rotate(45 32 32)"/>
+    <rect x="50" y="29" width="7" height="6" rx="1.2" transform="rotate(45 32 32)"/>
+    <circle cx="32" cy="32" r="18.5"/>
+  </g>
+  <circle cx="32" cy="32" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="32" y="36.5" text-anchor="middle" fill="#0f172a" font-family="Playfair Display, Georgia, serif" font-weight="900" font-size="12.5" letter-spacing="0.4">S·R</text>
+</svg><span>SLOCOCK RESTORATION &amp; REVISION SYSTEM</span></div>
+    </div>
+    <nav class="sr-nav"><a href="index.html" class="sr-active">Overview (README)</a><a href="vault-specification.html">Vault Specification</a><a href="essay-1.html">Essay I: Core</a><a href="essay-2.html">Essay II: Tracks &amp; Bridge</a><a href="essay-3.html">Essay III: Kaizen</a><a href="essay-4.html">Essay IV: Hardware &amp; Rescue</a><a href="essay-5.html">Essay V: Poe &amp; The Raven</a><a href="essay-6.html">Essay VI: Toolmaker’s Paradox</a><a href="evaluation.html">Evaluation &amp; Field Notes</a>    <a href="system-stability.html">System Stability</a><a href="forum.html">The Green Room</a>
+  </nav>
+  </div>
+  <section id="sr-visual-bench" class="visual-bench" aria-label="Visual Identity and Live Telemetry" style="margin:1rem 1.25rem 0.5rem;padding:0.9rem 1rem;border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+      <span style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:#475569;font-weight:600;">Visual Exhibits (4 × ~2 in Square) — Click to Enlarge</span>
+      <button type="button" onclick="toggleBenchStrip(false)" style="background:#e2e8f0;color:#1e293b;border:1px solid #cbd5e1;border-radius:4px;padding:0.2rem 0.55rem;cursor:pointer;font-size:0.78rem;">Close</button>
+    </div>
+    <div id="sr-visual-bench-body" style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:flex-start;">
+      <figure style="margin:0;width:192px;box-sizing:content-box;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:0.6rem;cursor:zoom-in;" onclick="openBenchLightbox('assets/btop-telemetry.png', 'Live btop Telemetry — Ryzen 5 5600 at 32°C per thread (36°C package), GPU 39°C, slocock-vault-2 mounted')">
+        <img src="assets/btop-telemetry.png" alt="Live btop system telemetry screenshot" style="width:192px;height:192px;object-fit:cover;border-radius:4px;border:1px solid #1e293b;display:block;">
+        <figcaption style="margin-top:0.45rem;font-size:0.8rem;color:#334155;text-align:center;"><strong>Live Telemetry (<code>btop</code>)</strong><br><span style="color:#64748b;">Click to inspect full screen</span></figcaption>
+      </figure>
+      <figure style="margin:0;width:192px;box-sizing:content-box;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:0.6rem;cursor:zoom-in;" onclick="openBenchLightbox('assets/raven-desk-wooting.jpg', 'Editorial desk scene with Poe’s Raven and a similar, smaller version of the Wooting Two HE — illustrating the choice between a compact footprint and the full-size Wooting Two HE used on this workstation (paired with a large-format Samsung TV display)')">
+        <img src="assets/raven-desk-wooting.jpg" alt="Editorial desk illustration featuring Poe's The Raven alongside a similar, smaller version of the Wooting Two HE keyboard" style="width:192px;height:192px;object-fit:cover;border-radius:4px;border:1px solid #1e293b;display:block;">
+        <figcaption style="margin-top:0.45rem;font-size:0.8rem;color:#334155;text-align:center;"><strong>Editorial Desk Scene</strong><br><span style="color:#64748b;">Similar, smaller version of the Wooting Two HE</span></figcaption>
+      </figure>
+      <figure style="margin:0;width:192px;box-sizing:content-box;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:0.6rem;cursor:zoom-in;" onclick="openBenchLightbox('assets/workspace-setup.png', 'Workstation & Input Chain — Wooting Two UK ISO keyboard, Logitech MX Ergo S trackball, wireless microphone kit, and Samsung television display')">
+        <img src="assets/workspace-setup.png" alt="Geoffrey Slocock's desk setup with Wooting Two UK ISO keyboard, Logitech MX Ergo S trackball, wireless microphone kit, and Samsung television display" style="width:192px;height:192px;object-fit:cover;border-radius:4px;border:1px solid #1e293b;display:block;">
+        <figcaption style="margin-top:0.45rem;font-size:0.8rem;color:#334155;text-align:center;"><strong>Workstation Hardware</strong><br><span style="color:#64748b;">Wooting Two, MX Ergo S &amp; wireless mic</span><br><a href="#hardware-items-popup" onclick="event.stopPropagation(); document.getElementById('hardware-items-popup').showModal(); return false;" style="font-size:0.76rem;color:#0f172a;text-decoration:underline;">Mic &amp; mouse notes</a></figcaption>
+      </figure>
+      <figure style="margin:0;width:192px;box-sizing:content-box;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:0.6rem;">
+        <video controls preload="metadata" src="assets/gemini_generated_video_4ec7cb78.mp4" style="width:192px;height:192px;object-fit:cover;border-radius:4px;border:1px solid #1e293b;display:block;"></video>
+        <figcaption style="margin-top:0.45rem;font-size:0.8rem;color:#334155;text-align:center;">
+          <strong>Dropdown Commentary</strong><br>
+          <span style="color:#64748b;">Slocock Revision (S&ndash;R) AI voiceover</span><br><button type="button" onclick="openVideoLightbox('assets/gemini_generated_video_4ec7cb78.mp4', 'Dropdown Commentary — Slocock Revision (S&ndash;R) AI voiceover')" style="margin-top:0.35rem;background:#1e293b;color:#f8fafc;border:1px solid #0f172a;border-radius:4px;padding:0.22rem 0.55rem;cursor:pointer;font-size:0.74rem;">Enlarge video</button>
+          <details style="margin-top:0.4rem;text-align:left;font-size:0.75rem;color:#334155;">
+            <summary style="cursor:pointer;color:#0f172a;font-weight:600;text-align:center;text-decoration:underline;">Transcript &amp; tray key</summary>
+            <dl style="margin:0.45rem 0 0;line-height:1.4;">
+              <dt style="font-weight:700;color:#0f172a;">Top-Bar <code>S-R</code> Launcher (<code>slocock-tray</code>)</dt>
+              <dd style="margin:0.1rem 0 0.4rem;color:#475569;">User-owned GNOME tray wrapper decoupled from upstream packages so updates never overwrite recovery controls.</dd>
+              <dt style="font-weight:700;color:#0f172a;">Standard Workflow Items</dt>
+              <dd style="margin:0.1rem 0 0.4rem;color:#475569;">Direct links to <code>geoffreyslocock.com/slocock-revision-deb/</code>, active workspace paths, and dictation status.</dd>
+              <dt style="font-weight:700;color:#0f172a;"><code>[*]</code> Administrative Overrides</dt>
+              <dd style="margin:0.1rem 0 0.45rem;color:#475569;">Emergency actions (<code>[*] Restart Voxtype</code>, <code>[*] Reset Audio/Input Bridge</code>, <code>[*] Show Voxtype Restart Command</code>) that cleanly restart the PipeWire &rarr; Voxtype &rarr; Parakeet &rarr; <code>dotool</code> pipeline.</dd>
+            </dl>
+            <blockquote style="margin:0.45rem 0 0;padding:0.4rem 0.55rem;background:#f8fafc;border-left:2px solid #94a3b8;color:#334155;font-style:italic;line-height:1.45;">
+              &ldquo;For years, I treated speech-to-text as a curiosity&mdash;something clever in theory that rarely held up under the weight of real writing. Moving to a local dictation stack on Ubuntu and Wayland changed that, not because machines suddenly think for you, but because hearing and seeing your own spoken rhythm forces you to say what you mean more plainly. A workstation, like a book, ought to be inspectable rather than sealed behind glass. You want to know how the pieces fit together, how they recover when something stalls, and how to keep your own judgment firmly in the driver&rsquo;s seat. Putting a spoken commentary alongside plain text and static pages does something a screen alone cannot do: it lets you follow the cadence, the structure, and the working logic behind the bench&mdash;clearly, inspectably, and on your own terms.&rdquo;
+            </blockquote>
+          </details>
+        </figcaption>
+      </figure>
+    </div>
+  
+<!-- SR-WESTWARD-JOURNEY-CARD -->
+<figure class="sr-westward-card" style="margin:1.25rem 0;padding:0.9rem 1rem;border:1px solid #c8b693;background:#f7f1e3;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.06);">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.6rem;flex-wrap:wrap;">
+    <span style="font-weight:700;letter-spacing:0.04em;color:#3b2d1f;font-size:0.92rem;">SLOCOCK REVISION &mdash; WESTWARD JOURNEY ACROSS THE PRAIRIES</span>
+    <button type="button" id="srWestwardZoomBtn" aria-label="Enlarge IMG" style="padding:0.3rem 0.65rem;border:1px solid #5c4632;background:#fffaf0;color:#2c1e12;border-radius:4px;cursor:pointer;font-size:0.82rem;font-weight:600;">Enlarge IMG</button>
+  </div>
+  <img id="srWestwardThumb" src="assets/slocock-westward-journey.jpeg" alt="Slocock Revision — Westward Journey Across the Prairies: Staged Discipline, Secure Progress" style="display:block;width:100%;height:auto;border-radius:4px;border:1px solid #b5a17d;cursor:zoom-in;">
+  <figcaption style="margin-top:0.55rem;font-size:0.86rem;line-height:1.45;color:#3d2f22;">
+    <strong>Staged Discipline, Secure Progress:</strong> Methodical overland migration across unfamiliar terrain, backed by attentive support watching every stage of the journey. <em>(Editorial note: A close look at the foreground shows that AI image generation still has real difficulty correcting fine spatial mechanics&mdash;such as wagon alignment, draft hitches, and walking figures&mdash;without introducing new quirks; despite what perfectionists might want, chasing a flawless pixel-level repair is not practical when the broader composition already serves the page.)</em>
+  </figcaption>
+</figure>
+
+<div id="srWestwardModal" role="dialog" aria-modal="true" aria-label="Enlarged Westward Journey Engraving" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.82);padding:1.25rem;align-items:center;justify-content:center;">
+  <div style="position:relative;max-width:960px;width:100%;max-height:90vh;overflow:auto;background:#f7f1e3;color:#2c1e12;border:2px solid #8c7355;border-radius:8px;padding:1rem;">
+    <button type="button" id="srWestwardCloseBtn" aria-label="Close enlarged image" style="position:sticky;top:0;float:right;padding:0.2rem 0.55rem;border:1px solid #5c4632;background:#fffaf0;color:#2c1e12;border-radius:4px;cursor:pointer;font-weight:700;">&times;</button>
+    <p style="margin:0 0 0.6rem;font-weight:700;">Slocock Revision &mdash; Westward Journey Across the Prairies</p>
+    <img src="assets/slocock-westward-journey.jpeg" alt="Slocock Revision — Westward Journey Across the Prairies (Enlarged)" style="display:block;width:100%;height:auto;border-radius:4px;">
+    <p style="margin:0.6rem 0 0;font-size:0.84rem;color:#4a3928;">Click outside, press Esc, or select &times; to close.</p>
+  </div>
+</div>
+<script>
+(function() {
+  const modal = document.getElementById("srWestwardModal");
+  const openBtn = document.getElementById("srWestwardZoomBtn");
+  const thumb = document.getElementById("srWestwardThumb");
+  const closeBtn = document.getElementById("srWestwardCloseBtn");
+  if (!modal || !closeBtn) return;
+
+  function openModal() {
+    modal.style.display = "flex";
+  }
+  function closeModal() {
+    modal.style.display = "none";
+  }
+  if (openBtn) openBtn.addEventListener("click", openModal);
+  if (thumb) thumb.addEventListener("click", openModal);
+  closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e) {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && modal.style.display === "flex") closeModal();
+  });
+})();
+</script>
+<!-- /SR-WESTWARD-JOURNEY-CARD -->
+
+<!-- SR-AUTHOR-PORTRAIT-CARD -->
+<section class="sr-portrait-card" aria-label="Author Portrait and Introduction" style="margin:1.25rem 0;padding:1rem 1.1rem;border:1px solid #c8b693;background:#f7f1e3;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.06);">
+  <div class="sr-portrait-grid" style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;">
+    <img src="assets/authorial_portrait.jpg" alt="Geoffrey Slocock — Authorial portrait (study in progress)" style="width:190px;max-width:100%;height:auto;border-radius:6px;border:1px solid #b5a17d;flex-shrink:0;display:block;">
+    <div style="flex:1 1 260px;color:#2c1e12;">
+      <p style="margin:0 0 0.35rem;font-weight:700;letter-spacing:0.04em;font-size:0.9rem;color:#3b2d1f;">GEOFFREY SLOCOCK &mdash; AUTHORIAL STUDY</p>
+      <p style="margin:0;font-size:0.92rem;line-height:1.5;color:#3d2f22;">
+        Book writer and Linux workstation builder working out of Brentwood, UK on <strong>Slocock Revision (S&ndash;R)</strong>—keeping durable plain-text notes, recovery partitions, and clear prose intact beneath a replaceable desktop shell.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- /SR-AUTHOR-PORTRAIT-CARD -->
+
+</section>
+  <div id="sr-visual-bench-reopen" style="display:none;margin:0.75rem 1.25rem 0;text-align:right;">
+    <button type="button" onclick="toggleBenchStrip(true)" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:4px;padding:0.2rem 0.6rem;cursor:pointer;font-size:0.78rem;">Show Visual Exhibits</button>
+  </div>
+
+  <article class="sr-content">
+<p>slocock-revision.deb (S-R) — Version 2.0.0</p>
+<p>Specialized Restoration &amp; Revision System</p>
+<p>ARCHITECTURAL IDENTITY</p>
+<p>At the root of slocock-revision.deb (S-R) is a book writer trying to speak clearly on a sovereign, inspectable Linux working bench. Technically a specialized restoration system (and iterative update tool in daily practice), S-R decouples durable plain-text files from the volatile graphical desktop layer.</p>
+<p>REPLACEABLE OUTER SHELL, DURABLE CORE</p>
+<p><svg width="13" height="15" viewBox="0 0 24 28" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:7px;" aria-hidden="true"><path d="M12 2C8.5 2 6.5 4.8 6.5 8.5c0 2.5-2.5 5.5-2.5 9.5 0 4 3.5 6.5 8 6.5s8-2.5 8-6.5c0-4-2.5-7-2.5-9.5C17.5 4.8 15.5 2 12 2z"/><path d="M9.5 11.5c0 3 1 6.5 2.5 6.5s2.5-3.5 2.5-6.5" stroke-width="1.5"/><path d="M11 7.5l1 1.5 1-1.5" fill="#0f172a"/><path d="M8.5 24.5l-1.5 1.5M15.5 24.5l1.5 1.5"/></svg>Replaceable Outer Shell: The top-bar S-R launcher, desktop hooks, and voice-dictation bridges are kept thin and disposable so Wayland, GNOME, or Nvidia driver updates cannot endanger your real work.</p>
+<p><svg width="13" height="15" viewBox="0 0 24 28" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:7px;" aria-hidden="true"><path d="M12 2C8.5 2 6.5 4.8 6.5 8.5c0 2.5-2.5 5.5-2.5 9.5 0 4 3.5 6.5 8 6.5s8-2.5 8-6.5c0-4-2.5-7-2.5-9.5C17.5 4.8 15.5 2 12 2z"/><path d="M9.5 11.5c0 3 1 6.5 2.5 6.5s2.5-3.5 2.5-6.5" stroke-width="1.5"/><path d="M11 7.5l1 1.5 1-1.5" fill="#0f172a"/><path d="M8.5 24.5l-1.5 1.5M15.5 24.5l1.5 1.5"/></svg>Compartmentalized NVMe Partitions (~80 GB): Isolates experimental installations (Experimental 1, 2, 3) so a broken desktop session can be wiped and restored cleanly.</p>
+<p><svg width="13" height="15" viewBox="0 0 24 28" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:7px;" aria-hidden="true"><path d="M12 2C8.5 2 6.5 4.8 6.5 8.5c0 2.5-2.5 5.5-2.5 9.5 0 4 3.5 6.5 8 6.5s8-2.5 8-6.5c0-4-2.5-7-2.5-9.5C17.5 4.8 15.5 2 12 2z"/><path d="M9.5 11.5c0 3 1 6.5 2.5 6.5s2.5-3.5 2.5-6.5" stroke-width="1.5"/><path d="M11 7.5l1 1.5 1-1.5" fill="#0f172a"/><path d="M8.5 24.5l-1.5 1.5M15.5 24.5l1.5 1.5"/></svg>Persistent Bridge (UBUNTU_26_0): Stores plain-text notes, source scripts, and package builds outside the desktop shell, turning any rebuild into routine assembly.</p>
+<p>WORKING WITH AN AI MENTOR</p>
+<p>Because these pages lay out the full S-R architecture, partition layout, and hardware setup in plain text, you can pass this site (or its HTML export) to an AI coworker at the start of a session. Armed with the complete map, a mentor can reliably guide you across unfamiliar technical ground without guessing at how your bench is built.</p>
+<p>ON THE NAME: SLOCOCK REVISION (S&ndash;R)</p>
+<p>Desktop Linux has long carried a streak of cheerful over-optimism&mdash;stretching back to the early days of installing rough-edged tools like the GIMP with breezy confidence, right down to <strong>Tux</strong>, that quirky, plump, over-smiley fantasy penguin whose grin suggested nothing could ever go wrong. For years the reality on the bench was quite the opposite: you built a stack, it broke or blew up mid-session, and you learned to keep spare parts close. Only in the modern era has Linux matured to the point where a carefully assembled desktop can feel as stable and viable as&mdash;and in many ways cleaner than&mdash;Windows.</p>
+<p>That contrast is also why the medallion on this project depicts a <strong>real-life penguin</strong> rather than a cartoon Tux. Tux is a mascot for fair-weather enthusiasm; an actual penguin is an alert, weathered animal built for cold water, rough terrain, and endurance without theatrics. On a serious workstation, the emblem should reflect real-world resilience rather than breezy good cheer.</p>
+<p>Even so, a daily workstation cannot run on optimism alone. The project retains the name <strong>Slocock Revision (S&ndash;R)</strong> rather than shifting to <em>Slocock Survival</em>&mdash;both because <code>S&ndash;R</code> preserves the steady editorial and engineering discipline of iterative refinement, and for the practical reason that abbreviating <em>Slocock Survival</em> to <code>S&ndash;S</code> carries obvious historical baggage we have no wish to invite.</p>
+<p>Still, <em>survival</em> remains the starker, harder-edged principle underneath the bench: the difference between a setup built for calm weather and heavy-duty utility engineering&mdash;like an Antonov built to operate off rough, unprepared strips&mdash;that keeps working when an audio bridge stalls or a partition has to be rebuilt from Vault 2. In this system, <strong>revision</strong> is the daily craft, and <strong>survival</strong> is what the plain-text architecture and recovery tooling guarantee beneath it.</p>
+  </article>
+</div>
+
+<dialog id="bench-lightbox" style="max-width:90vw;max-height:90vh;border:1px solid #cbd5e1;border-radius:8px;padding:1rem;background:#ffffff;color:#0f172a;box-shadow:0 16px 40px rgba(15,23,42,0.35);">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:0.75rem;">
+    <span id="bench-lightbox-caption" style="font-size:0.9rem;color:#1e293b;font-weight:500;"></span>
+    <button type="button" onclick="document.getElementById('bench-lightbox').close()" style="background:#e2e8f0;color:#1e293b;border:1px solid #cbd5e1;border-radius:4px;padding:0.25rem 0.65rem;cursor:pointer;font-size:0.8rem;">Close</button>
+  </div>
+  <img id="bench-lightbox-img" src="" alt="" style="max-width:84vw;max-height:75vh;object-fit:contain;display:block;margin:0 auto;border-radius:4px;">
+</dialog>
+<script>
+function openBenchLightbox(src, captionText) {
+  var dlg = document.getElementById("bench-lightbox");
+  var img = document.getElementById("bench-lightbox-img");
+  var cap = document.getElementById("bench-lightbox-caption");
+  if (!dlg || !img) return;
+  img.src = src;
+  img.alt = captionText || "";
+  if (cap) {
+    cap.textContent = captionText || "";
+    if (src && src.indexOf("workspace-setup") !== -1) {
+      var noteLink = document.createElement("a");
+      noteLink.href = "#hardware-items-popup";
+      noteLink.textContent = "Mic & mouse notes";
+      noteLink.style.cssText = "margin-left:0.65rem;font-size:0.84rem;color:#0f172a;text-decoration:underline;white-space:nowrap;";
+      noteLink.onclick = function(e) {
+        e.preventDefault();
+        var p = document.getElementById("hardware-items-popup");
+        if (p && typeof p.showModal === "function") p.showModal();
+      };
+      cap.appendChild(noteLink);
+    }
+  }
+  if (typeof dlg.showModal === "function") {
+    dlg.showModal();
+  } else {
+    dlg.setAttribute("open", "");
+  }
+}
+function toggleBenchStrip(show) {
+  var strip = document.getElementById("sr-visual-bench");
+  var reopen = document.getElementById("sr-visual-bench-reopen");
+  if (strip) strip.style.display = show ? "" : "none";
+  if (reopen) reopen.style.display = show ? "none" : "";
+}
+</script>
+
+
+<section id="sr-reflections-and-quirks" style="margin:1.75rem 0;padding:1.1rem 1.25rem;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0f172a;">
+  <h2 style="margin:0 0 0.75rem;font-size:1.1rem;color:#1e293b;">Field Reflections: Solo Craft and Openness to Better Tools</h2>
+    <p style="margin:0 0 0.7rem;line-height:1.55;"><strong>Solo Work vs. Corporate Sheen (Philips):</strong> Because the workbench, structure, and documentation are disciplined and utilitarian, the site can easily read like a larger organisation or corporate entity even though it is built by one person. That invites a wry comparison with an industrial house like <strong>Philips</strong>&mdash;how a massive, multi-layered &ldquo;we do this and we do that to near-perfection&rdquo; operation takes shape over time, while here a single writer is assembling a durable, self-reliant bench without pretending to be an army.</p>
+  <p style="margin:0;line-height:1.55;"><strong>Pragmatic Software Choices:</strong> Sticking with <strong>Voxtype</strong> while remaining open to exploring alternatives is not a grand philosophical theory built around one dictation utility&mdash;it is a general posture toward software. When something works well enough today, we keep using it; when someone suggests trying another dictation tool or utility because it works wonderfully for them, we stay open to taking a look rather than locking into dogma.</p>
+</section>
+
+<div class="sr-signature-box" role="note" aria-label="Author signature">
+  <div class="sr-signature-meta">
+    <span class="sr-signature-label">Author Sign-Off</span>
+    <span class="sr-signature-role">Slocock Revision (S&ndash;R)</span>
+  </div>
+  <span class="sr-signature-name">Geoffrey Slocock</span>
+</div>
+
+<footer id="sr-site-footer" style="margin:2rem 0 1rem;padding:0.95rem 0.25rem 0.5rem;border-top:1px solid #cbd5e1;font-size:0.84rem;line-height:1.5;color:#475569;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.75rem;">
+  <div>
+    <strong>Slocock Revision (S&ndash;R)</strong> &mdash; Solo-authored plain-text workbench &amp; recovery documentation, anchored on <code>/mnt/slocock-vault-2</code>.
+  </div>
+  <div>
+    <a href="#" style="color:#334155;text-decoration:none;border-bottom:1px solid #94a3b8;">Top of page</a>
+  </div>
+</footer>
+
+<dialog id="hardware-items-popup" style="max-width:480px;width:90vw;border:1px solid #cbd5e1;border-radius:8px;padding:1.1rem 1.25rem;background:#ffffff;color:#0f172a;box-shadow:0 12px 32px rgba(15,23,42,0.25);">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.65rem;">
+    <strong style="font-size:0.95rem;">Workstation Items on Display</strong>
+    <button type="button" onclick="document.getElementById('hardware-items-popup').close()" style="background:#e2e8f0;color:#1e293b;border:1px solid #cbd5e1;border-radius:4px;padding:0.2rem 0.55rem;cursor:pointer;font-size:0.78rem;">Close</button>
+  </div>
+  <p style="margin:0 0 0.6rem;font-size:0.86rem;line-height:1.45;color:#334155;"><strong>Wireless Microphone Kit:</strong> Compact clip-on/desktop wireless mic setup kept at hand on the desk for quick voice notes and dictation without cable clutter.</p>
+  <p style="margin:0;font-size:0.86rem;line-height:1.45;color:#334155;"><strong>Logitech MX Ergo S Trackball:</strong> Angled thumb trackball mouse used to reduce wrist strain and keep pointer movement stationary in a tight desk footprint alongside the keyboard and display.</p>
+</dialog>
+
+<dialog id="sr-video-lightbox" style="max-width:min(90vw,960px);width:100%;padding:1rem;border:1px solid #334155;border-radius:8px;background:#0f172a;color:#f8fafc;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.65rem;">
+    <strong id="sr-video-lightbox-title" style="font-size:0.92rem;">Video Exhibit</strong>
+    <button type="button" onclick="closeVideoLightbox()" style="background:#e2e8f0;color:#0f172a;border:none;border-radius:4px;padding:0.25rem 0.65rem;cursor:pointer;font-size:0.8rem;font-weight:600;">Close</button>
+  </div>
+  <video id="sr-video-lightbox-player" controls style="width:100%;max-height:72vh;border-radius:6px;background:#000;display:block;"></video>
+</dialog>
+<script>
+function openVideoLightbox(src, titleText) {
+  const dlg = document.getElementById('sr-video-lightbox');
+  const vid = document.getElementById('sr-video-lightbox-player');
+  const lbl = document.getElementById('sr-video-lightbox-title');
+  if (!dlg || !vid) return;
+  if (lbl && titleText) lbl.innerHTML = titleText;
+  vid.src = src;
+  dlg.showModal();
+  vid.play().catch(() => {});
+}
+function closeVideoLightbox() {
+  const dlg = document.getElementById('sr-video-lightbox');
+  const vid = document.getElementById('sr-video-lightbox-player');
+  if (vid) {
+    vid.pause();
+    vid.removeAttribute('src');
+    vid.load();
+  }
+  if (dlg && dlg.open) dlg.close();
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const dlg = document.getElementById('sr-video-lightbox');
+  if (dlg) {
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) closeVideoLightbox();
+    });
+    dlg.addEventListener('cancel', () => closeVideoLightbox());
+  }
+});
+</script>

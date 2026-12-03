@@ -1,0 +1,342 @@
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+<style>
+#sr-portal {
+  --sr-bg: #ffffff;
+  --sr-surface: #f8fafc;
+  --sr-border: #cbd5e1;
+  --sr-text: #1e293b;
+  --sr-muted: #475569;
+  --sr-accent: #041e42;
+  --sr-link: #9e1b2c;
+  --sr-warn-bg: #fef3c7;
+  --sr-warn-border: #c8102e;
+  font-family: "Merriweather", Georgia, "Palatino Linotype", "Liberation Serif", "DejaVu Serif", serif;
+  color: var(--sr-text);
+  background: var(--sr-bg);
+  line-height: 1.65;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+  box-sizing: border-box;
+}
+#sr-portal *, #sr-portal *::before, #sr-portal *::after { box-sizing: inherit; }
+#sr-portal .sr-banner { background: var(--sr-accent); color: #f8fafc; padding: 1.25rem 1.5rem; border-radius: 6px; margin-bottom: 1.25rem; }
+#sr-portal .sr-banner-sub { margin: 0; font-size: 0.92rem; color: #cbd5e1; }
+#sr-portal .sr-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; padding: 0.7rem 1rem 0.85rem; background: #041e42; border-top: 1px solid #334155; border-radius: 0; margin: 0; }
+#sr-portal .sr-nav a { text-decoration: none; color: #cbd5e1; font-size: 0.88rem; font-weight: 600; padding: 0.35rem 0.7rem; border-radius: 4px; border: 1px solid transparent; transition: background 0.15s ease, color 0.15s ease; }
+#sr-portal .sr-nav a:hover { background: #1e293b; color: #ffffff; border-color: #475569; }
+#sr-portal .sr-nav a.sr-active { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
+#sr-portal .sr-banner-title, #sr-portal h1, #sr-portal h2, #sr-portal h3 { font-family: "Playfair Display", "Merriweather", Georgia, "Palatino Linotype", "Liberation Serif", serif; color: var(--sr-accent); margin-top: 1.6rem; margin-bottom: 0.6rem; line-height: 1.3; }
+#sr-portal .sr-banner-title { font-family: "Playfair Display", Georgia, "Palatino Linotype", "Liberation Serif", serif; margin: 0 0 0.25rem 0; font-size: 1.35rem; font-weight: 900; letter-spacing: 0.02em; color: #f8fafc; }
+#sr-portal h1 { font-size: 1.6rem; border-bottom: 2px solid var(--sr-border); padding-bottom: 0.4rem; }
+#sr-portal h2 { font-size: 1.25rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.25rem; }
+#sr-portal p, #sr-portal ul, #sr-portal ol { margin: 0 0 1rem 0; }
+#sr-portal ul, #sr-portal ol { padding-left: 1.4rem; }
+#sr-portal li { margin-bottom: 0.35rem; }
+#sr-portal a { color: var(--sr-link); }
+#sr-portal code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88em; background: #f1f5f9; padding: 0.12rem 0.35rem; border-radius: 3px; border: 1px solid #e2e8f0; }
+#sr-portal pre { background: #041e42; color: #f8fafc; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 0 0 1.25rem 0; }
+#sr-portal pre code { background: transparent; border: none; color: inherit; padding: 0; }
+#sr-portal table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem 0; font-size: 0.93rem; }
+#sr-portal th, #sr-portal td { border: 1px solid var(--sr-border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+#sr-portal th { background: var(--sr-surface); font-weight: 700; color: var(--sr-accent); }
+#sr-portal blockquote { margin: 1rem 0; padding: 0.75rem 1rem; border-left: 4px solid var(--sr-accent); background: var(--sr-surface); color: var(--sr-muted); }
+#sr-portal mark.sr-usb-flag { background: var(--sr-warn-bg); border: 1px solid var(--sr-warn-border); color: #92400e; padding: 0.05rem 0.3rem; border-radius: 3px; font-weight: 700; }
+
+
+#sr-portal .sr-content ul {
+  list-style: none;
+  padding-left: 0.25rem;
+}
+#sr-portal .sr-content ul > li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 0.55rem;
+}
+#sr-portal .sr-content ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 13px;
+  height: 15px;
+  background-repeat: no-repeat;
+  background-size: 13px 15px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='15' viewBox='0 0 24 28' fill='none' stroke='%230f172a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2C8.5 2 6.5 4.8 6.5 8.5c0 2.5-2.5 5.5-2.5 9.5 0 4 3.5 6.5 8 6.5s8-2.5 8-6.5c0-4-2.5-7-2.5-9.5C17.5 4.8 15.5 2 12 2z'/%3E%3Cpath d='M9.5 11.5c0 3 1 6.5 2.5 6.5s2.5-3.5 2.5-6.5' stroke-width='1.5'/%3E%3Cpath d='M11 7.5l1 1.5 1-1.5' fill='%230f172a'/%3E%3Cpath d='M8.5 24.5l-1.5 1.5M15.5 24.5l1.5 1.5'/%3E%3C/svg%3E");
+}
+
+#sr-portal .sr-signature-cartouche {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0 0.5rem;
+  padding: 1rem 1.5rem;
+  background-color: #041e42;
+  color: #f7edd4;
+  border: 1px solid #c8102e;
+  border-radius: 8px;
+}
+#sr-portal .sr-medallion-badge {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 2px solid #c8102e;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #f7edd4;
+  flex-shrink: 0;
+}
+#sr-portal .sr-signature-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #f7edd4;
+}
+#sr-portal .sr-signature-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: #f7edd4;
+  opacity: 0.92;
+}
+#sr-portal .sr-signature-cartouche code {
+  background-color: rgba(247, 237, 212, 0.14);
+  color: #f7edd4;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+#sr-portal .sr-medallion {
+  margin-top: 2rem;
+  background: #efe5cf;
+  color: #1b1917;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  box-shadow: 0 1px 3px rgba(27, 25, 23, 0.08);
+}
+#sr-portal .sr-medallion-head { margin-bottom: 0.3rem; }
+#sr-portal .sr-medallion-monogram {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: #1b1917;
+}
+#sr-portal .sr-medallion-motto {
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+}
+#sr-portal .sr-medallion-t1 { padding: 0.8rem 1.05rem; border: 1px solid #57534e; }
+#sr-portal .sr-medallion-t2 { padding: 0.95rem 1.2rem; border: 1px solid #57534e; border-left: 5px solid #0f172a; }
+#sr-portal .sr-medallion-t3 {
+  padding: 1.05rem 1.3rem;
+  border: 2px solid #0f172a;
+  box-shadow: inset 0 0 0 3px #efe5cf, inset 0 0 0 4px rgba(15, 23, 42, 0.45);
+}
+</style>
+<div id="sr-portal">
+  <div class="sr-banner" style="padding:0;overflow:hidden;">
+    <img src="assets/master-header.jpg" alt="S-R Master Header Banner — Raven perched upon a classical bust with calipers and architectural drafting instruments" style="width:100%;height:auto;display:block;border-bottom:2px solid #1e293b;">
+    <div style="padding:1rem 1.5rem 0.85rem;text-align:center;">
+      <div class="sr-banner-title" style="display:flex;align-items:center;justify-content:center;text-align:center;margin:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="42" height="42" style="vertical-align:middle;margin-right:0.75rem;flex-shrink:0;" aria-hidden="true">
+  <rect x="1" y="1" width="62" height="62" rx="12" ry="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g class="sr-gear-ring" fill="#0f172a">
+    <rect x="29" y="7" width="6" height="7" rx="1.2"/>
+    <rect x="29" y="50" width="6" height="7" rx="1.2"/>
+    <rect x="7" y="29" width="7" height="6" rx="1.2"/>
+    <rect x="50" y="29" width="7" height="6" rx="1.2"/>
+    <rect x="29" y="7" width="6" height="7" rx="1.2" transform="rotate(45 32 32)"/>
+    <rect x="29" y="50" width="6" height="7" rx="1.2" transform="rotate(45 32 32)"/>
+    <rect x="7" y="29" width="7" height="6" rx="1.2" transform="rotate(45 32 32)"/>
+    <rect x="50" y="29" width="7" height="6" rx="1.2" transform="rotate(45 32 32)"/>
+    <circle cx="32" cy="32" r="18.5"/>
+  </g>
+  <circle cx="32" cy="32" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="32" y="36.5" text-anchor="middle" fill="#0f172a" font-family="Playfair Display, Georgia, serif" font-weight="900" font-size="12.5" letter-spacing="0.4">S·R</text>
+</svg><span>SLOCOCK RESTORATION &amp; REVISION SYSTEM</span></div>
+    </div>
+    <nav class="sr-nav"><a href="index.html">Overview (README)</a><a href="vault-specification.html">Vault Specification</a><a href="essay-1.html">Essay I: Core</a><a href="essay-2.html">Essay II: Tracks &amp; Bridge</a><a href="essay-3.html">Essay III: Kaizen</a><a href="essay-4.html" class="sr-active">Essay IV: Hardware &amp; Rescue</a><a href="essay-5.html">Essay V: Poe &amp; The Raven</a><a href="essay-6.html">Essay VI: Toolmaker’s Paradox</a><a href="evaluation.html">Evaluation &amp; Field Notes</a>    <a href="system-stability.html">System Stability</a><a href="forum.html">The Green Room</a>
+  </nav>
+  </div>
+  <section id="sr-visual-bench" class="visual-bench" aria-label="Visual Identity and Live Telemetry" style="margin:1rem 1.25rem 0.5rem;padding:0.9rem 1rem;border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+      <span style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:#475569;font-weight:600;">Visual Exhibits (3 × ~2 in Square) — Click to Enlarge</span>
+      <button type="button" onclick="toggleBenchStrip(false)" style="background:#e2e8f0;color:#1e293b;border:1px solid #cbd5e1;border-radius:4px;padding:0.2rem 0.55rem;cursor:pointer;font-size:0.78rem;">Close</button>
+    </div>
+    <div id="sr-visual-bench-body" style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:flex-start;">
+      <figure style="margin:0;width:192px;box-sizing:content-box;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:0.6rem;cursor:zoom-in;" onclick="openBenchLightbox('assets/btop-telemetry.png', 'Live btop Telemetry — Ryzen 5 5600 at 32°C per thread (36°C package), GPU 39°C, slocock-vault-2 mounted')">
+        <img src="assets/btop-telemetry.png" alt="Live btop system telemetry screenshot" style="width:192px;height:192px;object-fit:cover;border-radius:4px;border:1px solid #1e293b;display:block;">
+        <figcaption style="margin-top:0.45rem;font-size:0.8rem;color:#334155;text-align:center;"><strong>Live Telemetry (<code>btop</code>)</strong><br><span style="color:#64748b;">Click to inspect full screen</span></figcaption>
+      </figure>
+      <figure style="margin:0;width:192px;box-sizing:content-box;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:0.6rem;cursor:zoom-in;" onclick="openBenchLightbox('assets/raven-desk-wooting.jpg', 'Editorial desk scene with Poe’s Raven and a similar, smaller version of the Wooting Two HE — illustrating the choice between a compact footprint and the full-size Wooting Two HE used on this workstation (paired with a large-format Samsung TV display)')">
+        <img src="assets/raven-desk-wooting.jpg" alt="Editorial desk illustration featuring Poe's The Raven alongside a similar, smaller version of the Wooting Two HE keyboard" style="width:192px;height:192px;object-fit:cover;border-radius:4px;border:1px solid #1e293b;display:block;">
+        <figcaption style="margin-top:0.45rem;font-size:0.8rem;color:#334155;text-align:center;"><strong>Editorial Desk Scene</strong><br><span style="color:#64748b;">Similar, smaller version of the Wooting Two HE</span></figcaption>
+      </figure>
+      <figure style="margin:0;width:192px;box-sizing:content-box;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:0.6rem;cursor:zoom-in;" onclick="openBenchLightbox('assets/workspace-setup.png', 'Workstation & Input Chain — Wooting Two UK ISO keyboard, Logitech MX Ergo S trackball, wireless microphone kit, and Samsung television display')">
+        <img src="assets/workspace-setup.png" alt="Geoffrey Slocock's desk setup with Wooting Two UK ISO keyboard, Logitech MX Ergo S trackball, wireless microphone kit, and Samsung television display" style="width:192px;height:192px;object-fit:cover;border-radius:4px;border:1px solid #1e293b;display:block;">
+        <figcaption style="margin-top:0.45rem;font-size:0.8rem;color:#334155;text-align:center;"><strong>Workstation Hardware</strong><br><span style="color:#64748b;">Wooting Two, MX Ergo S &amp; wireless mic</span><br><a href="#hardware-items-popup" onclick="event.stopPropagation(); document.getElementById('hardware-items-popup').showModal(); return false;" style="font-size:0.76rem;color:#0f172a;text-decoration:underline;">Mic &amp; mouse notes</a></figcaption>
+      </figure>
+    </div>
+  </section>
+  <div id="sr-visual-bench-reopen" style="display:none;margin:0.75rem 1.25rem 0;text-align:right;">
+    <button type="button" onclick="toggleBenchStrip(true)" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:4px;padding:0.2rem 0.6rem;cursor:pointer;font-size:0.78rem;">Show Visual Exhibits</button>
+  </div>
+
+  <article class="sr-content">
+<h1>Slocock Revision (S-R) — Page 4: Hardware Architecture, Linux Compatibility &amp; The Vault</h1>
+<blockquote><p><strong>Thinking of Buying or Building a Machine for Linux? Start Here.</strong></p></blockquote>
+<blockquote><p>Before ordering parts or dedicating hardware to a Linux workstation, review how storage separation, mainline component compatibility, and power headroom determine whether a system runs reliably for years or fights you on every update. You do not need to spend a fortune up front—and you can test S-R&#x27;s workflow on existing hardware first—but if you are planning a dedicated build, these principles will save you avoidable expense and frustration.</p></blockquote>
+<h2>Physical Foundations Matter</h2>
+<p>Software discipline only holds up when the hardware underneath it is predictable. A flaky power rail, an unsupported wireless chipset, or an OS partition mixed indiscriminately with personal archives can make an otherwise healthy Linux workstation feel fragile. Geoffrey Slocock approaches hardware selection with the same rule applied to software: eliminate avoidable points of failure before running high-speed experiments.</p>
+<h2>Two-Tier Storage: Durable Core vs. Dedicated NVMe Vault 2</h2>
+<p>S-R separates active working storage from emergency recovery media so neither compromises the other:</p>
+<ul>
+<li><strong>The Vault Drive / Partition (Daily Working Anchor):</strong> Active build trees, durable specs, scripts, essays, and revision snapshots live in a dedicated Vault separate from the root (<code>/</code>) OS filesystem. If an experimental session breaks the operating system and requires a clean reinstall, the Vault remains untouched.</li>
+<li><strong>The Dedicated NVMe Vault 2 Bridge (<code>/mnt/slocock-vault-2</code>):</strong> A separate NVMe partition holds a clean milestone mirror of core recovery files and <code>.deb</code> packages. Isolated from the OS root partition, it survives OS reinstalls and desktop crashes at full NVMe speed (with an optional bootable USB rescue stick reserved strictly for bare-metal emergencies).</li>
+</ul>
+<h2>Choosing Components for Linux Rather Than Windows</h2>
+<p>Windows often masks hardware quirks behind proprietary vendor installers; Linux rewards components backed directly by the mainline kernel and open-source driver stacks:</p>
+<ul>
+<li><strong>Graphics (GPU):</strong> Mainline-supported <strong>AMD Radeon</strong> or <strong>Intel</strong> graphics avoid kernel-upgrade friction on Wayland and X11, whereas <strong>NVIDIA</strong> cards require deliberate driver-module discipline across kernel updates.</li>
+<li><strong>Networking &amp; Motherboard Chipsets:</strong> Standard <strong>Intel</strong> or well-supported <strong>Realtek</strong> Ethernet/Wi-Fi adapters and mainstream audio codecs work reliably out of the box without Windows-only control utilities.</li>
+<li><strong>Power Supply (PSU) Headroom:</strong> Sizing a reputable PSU comfortably above peak system draw—and verifying that margin against every installed component—ensures transient load spikes never cause silent resets that masquerade as software bugs.</li>
+</ul>
+<!-- SR-WESTWARD-JOURNEY-CARD -->
+<figure class="sr-westward-card" style="margin:1.25rem 0;padding:0.9rem 1rem;border:1px solid #c8b693;background:#f7f1e3;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.06);">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.6rem;flex-wrap:wrap;">
+    <span style="font-weight:700;letter-spacing:0.04em;color:#3b2d1f;font-size:0.92rem;">SLOCOCK REVISION &mdash; WESTWARD JOURNEY ACROSS THE PRAIRIES</span>
+    <button type="button" id="srWestwardZoomBtn" aria-label="Enlarge IMG" style="padding:0.3rem 0.65rem;border:1px solid #5c4632;background:#fffaf0;color:#2c1e12;border-radius:4px;cursor:pointer;font-size:0.82rem;font-weight:600;">Enlarge IMG</button>
+  </div>
+  <img id="srWestwardThumb" src="assets/slocock-westward-journey.jpeg" alt="Slocock Revision — Westward Journey Across the Prairies: Staged Discipline, Secure Progress" style="display:block;width:100%;height:auto;border-radius:4px;border:1px solid #b5a17d;cursor:zoom-in;">
+  <figcaption style="margin-top:0.55rem;font-size:0.86rem;line-height:1.45;color:#3d2f22;">
+    <strong>Staged Discipline, Secure Progress:</strong> Methodical overland migration across unfamiliar terrain, backed by attentive support watching every stage of the journey. <em>(Editorial note: A close look at the foreground shows that AI image generation still has real difficulty correcting fine spatial mechanics&mdash;such as wagon alignment, draft hitches, and walking figures&mdash;without introducing new quirks; despite what perfectionists might want, chasing a flawless pixel-level repair is not practical when the broader composition already serves the page.)</em>
+  </figcaption>
+</figure>
+
+<div id="srWestwardModal" role="dialog" aria-modal="true" aria-label="Enlarged Westward Journey Engraving" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.82);padding:1.25rem;align-items:center;justify-content:center;">
+  <div style="position:relative;max-width:960px;width:100%;max-height:90vh;overflow:auto;background:#f7f1e3;color:#2c1e12;border:2px solid #8c7355;border-radius:8px;padding:1rem;">
+    <button type="button" id="srWestwardCloseBtn" aria-label="Close enlarged image" style="position:sticky;top:0;float:right;padding:0.2rem 0.55rem;border:1px solid #5c4632;background:#fffaf0;color:#2c1e12;border-radius:4px;cursor:pointer;font-weight:700;">&times;</button>
+    <p style="margin:0 0 0.6rem;font-weight:700;">Slocock Revision &mdash; Westward Journey Across the Prairies</p>
+    <img src="assets/slocock-westward-journey.jpeg" alt="Slocock Revision — Westward Journey Across the Prairies (Enlarged)" style="display:block;width:100%;height:auto;border-radius:4px;">
+    <p style="margin:0.6rem 0 0;font-size:0.84rem;color:#4a3928;">Click outside, press Esc, or select &times; to close.</p>
+  </div>
+</div>
+<script>
+(function() {
+  const modal = document.getElementById("srWestwardModal");
+  const openBtn = document.getElementById("srWestwardZoomBtn");
+  const thumb = document.getElementById("srWestwardThumb");
+  const closeBtn = document.getElementById("srWestwardCloseBtn");
+  if (!modal || !closeBtn) return;
+
+  function openModal() {
+    modal.style.display = "flex";
+  }
+  function closeModal() {
+    modal.style.display = "none";
+  }
+  if (openBtn) openBtn.addEventListener("click", openModal);
+  if (thumb) thumb.addEventListener("click", openModal);
+  closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e) {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && modal.style.display === "flex") closeModal();
+  });
+})();
+</script>
+<!-- /SR-WESTWARD-JOURNEY-CARD -->
+
+<h2>Reference Specification vs. Practical Minimums</h2>
+<h2>Lessons From a Two-Stage Rebuild: Avoiding Hidden Bottlenecks</h2>
+<p>A workstation specification looks deceptively simple when read as a final parts list, yet the path to a genuinely balanced Linux machine often reveals traps that marketing labels hide. The reference hardware behind <strong>Slocock Revision</strong> emerged across two distinct build stages rather than a single shopping trip—and the lessons from that rebuild matter even more to readers working on a tighter budget who want to avoid paying twice.</p>
+<ul>
+<li><strong>The PCIe 4.0 and Integrated-Graphics Trap:</strong> The earliest version of this workstation paired an integrated-graphics processor with an <strong>ASUS</strong> motherboard. Even after adding a dedicated graphics card and switching the integrated graphics off in firmware, paying extra for <strong>PCIe 4.0</strong> NVMe storage still resulted in <strong>PCIe 3.0</strong> speeds—because the integrated-graphics processor itself lacked PCIe 4.0 lanes. Moving to an <strong>MSI</strong> motherboard, a straight non-graphics CPU, and a higher-powered CPU cooler finally unlocked full <strong>PCIe 4.0 x4</strong> speed on the primary <code>M2_1</code> OS drive while keeping the secondary <code>M2_2</code> chipset slot dedicated to <strong>PCIe 3.0 x4</strong> vault storage. Meaningful expansion rarely comes from chasing headline RAM speeds; it comes from matching motherboard lanes, CPU architecture, graphics, and thermal headroom so components do not quietly throttle one another.</li>
+<li><strong>Cross-Filtering Peripherals as a Writer&#x27;s Instrument:</strong> Choosing the <strong>Wooting Two HE</strong> followed a similarly methodical path. Across years of writing books, the physical keyboard was always central to the craft, yet coming to the Wooting is a recent evolution. Despite never playing games and having no interest in a &quot;gaming&quot; aesthetic, cross-filtering what gaming hardware engineers have built uncovered remarkable Hall-effect precision. That investigation even included testing concepts like dual-character legends or producing capitals without the Shift key—worth exploring, even if consciously set aside for a routine working keyboard. For readers stepping away from Windows machines that have failed to perform, careful, first-principles testing separates durable engineering from passing novelty.</li>
+</ul>
+<p>Geoffrey Slocock&#x27;s complete workstation specification therefore serves as a proven high-headroom reference benchmark rather than a mandatory shopping list. Even where a reader&#x27;s budget is more modest, understanding what cutting corners on integrated graphics, PCIe lane allocation, and cooling costs later makes it far easier to invest once in clean storage separation (OS Root + Durable Core + Vault 2 NVMe Bridge), verified power stability, and Linux-compatible core hardware.</p>
+<p>Before committing money to a dedicated Linux build, newcomers can test S-R&#x27;s partition and Vault 2 recovery discipline on existing hardware—and pass this four-part essay along with their budget to their LLM advisor to decide whether a dedicated workstation build is worthwhile and where to allocate spend for maximum reliability.</p>
+<ul>
+<li><strong>Chassis / Case:</strong> NZXT H3 Flow (compact micro-ATX mesh airflow chassis—unobstructed front intake and clean cable routing without unnecessary RGB or proprietary hub overhead).</li>
+<li><strong>CPU Cooler:</strong> Arctic Freezer 36 (dual-fan push-pull air tower—quiet sustained thermal headroom with zero AIO pump-failure risk).</li>
+</ul>
+<h2>A Closing Reflection: Ground Truth Over Grand Illusions</h2>
+<p>There is an instructive echo here of Leo Tolstoy&#x27;s <em>War and Peace</em>—a work Geoffrey Slocock knows well, and one deeply concerned with the gap between neat battle plans drawn on paper and the messy, unpredictable reality experienced on the ground. Tolstoy observed that complex systems rarely fail because their designers lacked ambition; they fail when people mistake an abstract diagram for reality and leave themselves no room to adapt when friction strikes.</p>
+<p>Slocock Revision rests on that exact humility. Whether choosing honest hardware with verified power headroom, separating a durable Vault from an experimental root partition, or keeping a dedicated Vault 2 bridge (<code>/mnt/slocock-vault-2</code>) isolated from the OS root, the goal is never to pretend that nothing will ever go wrong—it is to ensure that when friction inevitably arrives, the builder remains calm, informed, and firmly in command of the recovery.</p>
+<hr>
+<p><a href="essay-3.html">← Return to Page 3: The Toyota Lineage &amp; The Automatic Loom (<code>BACKGROUND_ESSAY_PAGE3.md</code>)</a></p>
+  
+    <aside class="sr-medallion sr-medallion-t2" aria-label="Tier II Essay Medallion">
+      <div class="sr-medallion-head"><span class="sr-medallion-monogram">S–R · Tier II · Essay Medallion</span> &mdash; <span class="sr-medallion-motto">Corax et Copiam</span></div>
+      <p style="margin:0;">Structured essay and worked sequence—pairing reflective craft with repeatable workstation discipline.</p>
+    </aside>
+  </article>
+  <footer class="sr-signature-cartouche" aria-label="Author Attribution">
+      <div class="sr-medallion-badge" aria-hidden="true">S–R</div>
+      <div class="sr-signature-text">
+        <p class="sr-signature-title">Slocock Revision</p>
+        <p class="sr-signature-meta">
+          Crafted in Brentwood, UK &bull; Packaged &amp; Maintained via <code>slocock-tray</code>
+        </p>
+      </div>
+    </footer>
+</div>
+
+<dialog id="bench-lightbox" style="max-width:90vw;max-height:90vh;border:1px solid #cbd5e1;border-radius:8px;padding:1rem;background:#ffffff;color:#0f172a;box-shadow:0 16px 40px rgba(15,23,42,0.35);">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:0.75rem;">
+    <span id="bench-lightbox-caption" style="font-size:0.9rem;color:#1e293b;font-weight:500;"></span>
+    <button type="button" onclick="document.getElementById('bench-lightbox').close()" style="background:#e2e8f0;color:#1e293b;border:1px solid #cbd5e1;border-radius:4px;padding:0.25rem 0.65rem;cursor:pointer;font-size:0.8rem;">Close</button>
+  </div>
+  <img id="bench-lightbox-img" src="" alt="" style="max-width:84vw;max-height:75vh;object-fit:contain;display:block;margin:0 auto;border-radius:4px;">
+</dialog>
+<script>
+function openBenchLightbox(src, captionText) {
+  var dlg = document.getElementById("bench-lightbox");
+  var img = document.getElementById("bench-lightbox-img");
+  var cap = document.getElementById("bench-lightbox-caption");
+  if (!dlg || !img) return;
+  img.src = src;
+  img.alt = captionText || "";
+  if (cap) {
+    cap.textContent = captionText || "";
+    if (src && src.indexOf("workspace-setup") !== -1) {
+      var noteLink = document.createElement("a");
+      noteLink.href = "#hardware-items-popup";
+      noteLink.textContent = "Mic & mouse notes";
+      noteLink.style.cssText = "margin-left:0.65rem;font-size:0.84rem;color:#0f172a;text-decoration:underline;white-space:nowrap;";
+      noteLink.onclick = function(e) {
+        e.preventDefault();
+        var p = document.getElementById("hardware-items-popup");
+        if (p && typeof p.showModal === "function") p.showModal();
+      };
+      cap.appendChild(noteLink);
+    }
+  }
+  if (typeof dlg.showModal === "function") {
+    dlg.showModal();
+  } else {
+    dlg.setAttribute("open", "");
+  }
+}
+function toggleBenchStrip(show) {
+  var strip = document.getElementById("sr-visual-bench");
+  var reopen = document.getElementById("sr-visual-bench-reopen");
+  if (strip) strip.style.display = show ? "" : "none";
+  if (reopen) reopen.style.display = show ? "none" : "";
+}
+</script>
+
+<dialog id="hardware-items-popup" style="max-width:480px;width:90vw;border:1px solid #cbd5e1;border-radius:8px;padding:1.1rem 1.25rem;background:#ffffff;color:#0f172a;box-shadow:0 12px 32px rgba(15,23,42,0.25);">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.65rem;">
+    <strong style="font-size:0.95rem;">Workstation Items on Display</strong>
+    <button type="button" onclick="document.getElementById('hardware-items-popup').close()" style="background:#e2e8f0;color:#1e293b;border:1px solid #cbd5e1;border-radius:4px;padding:0.2rem 0.55rem;cursor:pointer;font-size:0.78rem;">Close</button>
+  </div>
+  <p style="margin:0 0 0.6rem;font-size:0.86rem;line-height:1.45;color:#334155;"><strong>Wireless Microphone Kit:</strong> Compact clip-on/desktop wireless mic setup kept at hand on the desk for quick voice notes and dictation without cable clutter.</p>
+  <p style="margin:0;font-size:0.86rem;line-height:1.45;color:#334155;"><strong>Logitech MX Ergo S Trackball:</strong> Angled thumb trackball mouse used to reduce wrist strain and keep pointer movement stationary in a tight desk footprint alongside the keyboard and display.</p>
+</dialog>

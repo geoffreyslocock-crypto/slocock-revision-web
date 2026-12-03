@@ -1,0 +1,338 @@
+#sr-portal {
+  --sr-bg: #ffffff;
+  --sr-surface: #f8fafc;
+  --sr-border: #cbd5e1;
+  --sr-text: #1e293b;
+  --sr-muted: #475569;
+  --sr-accent: #0f172a;
+  --sr-link: #1d4ed8;
+  --sr-warn-bg: #fef3c7;
+  --sr-warn-border: #f59e0b;
+  font-family: "Merriweather", Georgia, "Palatino Linotype", "Liberation Serif", "DejaVu Serif", serif;
+  color: var(--sr-text);
+  background: var(--sr-bg);
+  line-height: 1.65;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+  box-sizing: border-box;
+}
+#sr-portal *, #sr-portal *::before, #sr-portal *::after { box-sizing: inherit; }
+#sr-portal .sr-banner { background: var(--sr-accent); color: #f8fafc; padding: 1.25rem 1.5rem; border-radius: 6px 6px 0 0; margin-bottom: 0; }
+#sr-portal .sr-banner-sub { margin: 0; font-size: 0.92rem; color: #cbd5e1; }
+#sr-portal .sr-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; padding: 0.7rem 1rem 0.85rem; background: #0f172a; border-top: 1px solid rgba(255, 255, 255, 0.9); border-radius: 0 0 6px 6px; margin: 0 0 1.25rem 0; }
+#sr-portal .sr-nav a { text-decoration: none; color: #cbd5e1; font-size: 0.88rem; font-weight: 600; padding: 0.35rem 0.7rem; border-radius: 4px; border: 1px solid transparent; transition: background 0.15s ease, color 0.15s ease; }
+#sr-portal .sr-nav a:hover { background: #1e293b; color: #ffffff; border-color: #475569; }
+#sr-portal .sr-nav a.sr-active { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
+#sr-portal .sr-banner-title, #sr-portal h1, #sr-portal h2, #sr-portal h3 { font-family: "Playfair Display", "Merriweather", Georgia, "Palatino Linotype", "Liberation Serif", serif; color: var(--sr-accent); margin-top: 1.6rem; margin-bottom: 0.6rem; line-height: 1.3; }
+#sr-portal .sr-banner-title { font-family: "Playfair Display", Georgia, "Palatino Linotype", "Liberation Serif", serif; margin: 0 0 0.25rem 0; font-size: 1.35rem; font-weight: 900; letter-spacing: 0.02em; color: #f8fafc; }
+#sr-portal h1 { font-size: 1.6rem; border-bottom: 2px solid var(--sr-border); padding-bottom: 0.4rem; }
+#sr-portal h2 { font-size: 1.25rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.25rem; }
+#sr-portal p, #sr-portal ul, #sr-portal ol { margin: 0 0 1rem 0; }
+#sr-portal ul, #sr-portal ol { padding-left: 1.4rem; }
+#sr-portal li { margin-bottom: 0.35rem; }
+#sr-portal a { color: var(--sr-link); }
+#sr-portal code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88em; background: #f1f5f9; padding: 0.12rem 0.35rem; border-radius: 3px; border: 1px solid #e2e8f0; }
+#sr-portal pre { background: #0f172a; color: #f8fafc; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 0 0 1.25rem 0; }
+#sr-portal pre code { background: transparent; border: none; color: inherit; padding: 0; }
+#sr-portal table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem 0; font-size: 0.93rem; }
+#sr-portal th, #sr-portal td { border: 1px solid var(--sr-border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+#sr-portal th { background: var(--sr-surface); font-weight: 700; color: var(--sr-accent); }
+#sr-portal blockquote { margin: 1rem 0; padding: 0.75rem 1rem; border-left: 4px solid var(--sr-accent); background: var(--sr-surface); color: var(--sr-muted); }
+#sr-portal mark.sr-usb-flag { background: var(--sr-warn-bg); border: 1px solid var(--sr-warn-border); color: #92400e; padding: 0.05rem 0.3rem; border-radius: 3px; font-weight: 700; }
+
+/* Centered Lead Line Beneath Header */
+.sr-lead-centered {
+  text-align: center;
+  max-width: 68ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Reader Orientation Callout */
+.sr-how-to-read {
+  margin: 1.75rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid #122b52;
+  background-color: #f7edd4;
+  color: #122b52;
+  border-radius: 0 6px 6px 0;
+}
+
+.sr-how-to-read h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+/* Cobalt & Gold Signature Cartouche */
+.sr-signature-cartouche {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding: 1rem 1.5rem;
+  background-color: #122b52;
+  color: #f7edd4;
+  border: 1px solid #d4af37;
+  border-radius: 8px;
+}
+
+.sr-medallion-badge {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 2px solid #d4af37;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #f7edd4;
+  flex-shrink: 0;
+}
+
+.sr-signature-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #f7edd4;
+}
+
+.sr-signature-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+/* Center Subtitle Line Directly Above Menu */
+#sr-portal .sr-banner {
+  text-align: center;
+}
+
+#sr-portal .sr-banner-sub {
+  margin: 0.25rem auto 0;
+  max-width: 68ch;
+  text-align: center;
+}
+/* Dark-surface inline code inside Signature Cartouche */
+#sr-portal .sr-signature-cartouche code {
+  background-color: rgba(247, 237, 212, 0.14);
+  color: #f7edd4;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+@layer reset, base, layout, components, ads, overrides;
+
+@layer base {
+  body {
+    margin: 0;
+    line-height: 1.65;
+  }
+}
+
+@layer layout {
+  .page-shell {
+    max-width: 72ch;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+}
+
+@layer components {
+  .essay-section {
+    margin-bottom: 1.75rem;
+  }
+
+  .essay-section ol,
+  .essay-section ul {
+    margin: 0.9rem 0 1.1rem 1.5rem;
+  }
+
+  .essay-section li {
+    margin-bottom: 0.55rem;
+  }
+
+  .essay-signature {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.55rem 1.25rem;
+    background-color: #122b52;
+    color: #f7edd4;
+    border: 1px solid #8a795d;
+    outline: 2px solid #122b52;
+    letter-spacing: 0.04em;
+    font-size: 1.05rem;
+  }
+}
+
+@layer ads {
+  .ad-slot {
+    margin: 2.25rem auto;
+    max-width: 728px;
+    min-height: 90px;
+  }
+
+  .ad-slot:empty {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .ad-slot {
+      min-height: 100px;
+    }
+  }
+}
+
+cat << 'EOF' >> sr-portal.css
+@layer reset, base, layout, components, ads, overrides;
+
+@layer base {
+  body {
+    margin: 0;
+    line-height: 1.65;
+  }
+}
+
+@layer layout {
+  .page-shell {
+    max-width: 72ch;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+}
+
+@layer components {
+  .essay-section {
+    margin-bottom: 1.75rem;
+  }
+
+  .essay-section ol,
+  .essay-section ul {
+    margin: 0.9rem 0 1.1rem 1.5rem;
+  }
+
+  .essay-section li {
+    margin-bottom: 0.55rem;
+  }
+
+  .essay-signature {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.55rem 1.25rem;
+    background-color: #122b52;
+    color: #f7edd4;
+    border: 1px solid #8a795d;
+    outline: 2px solid #122b52;
+    letter-spacing: 0.04em;
+    font-size: 1.05rem;
+  }
+}
+
+@layer ads {
+  .ad-slot {
+    margin: 2.25rem auto;
+    max-width: 728px;
+    min-height: 90px;
+  }
+
+  .ad-slot:empty {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .ad-slot {
+      min-height: 100px;
+    }
+  }
+}
+@layer reset, base, layout, components, ads, overrides;
+
+@layer base {
+  #sr-portal {
+    font-family: "Merriweather", Georgia, "Palatino Linotype", "Liberation Serif", "DejaVu Serif", serif;
+    color: var(--sr-text, #1e293b);
+    background: var(--sr-bg, #ffffff);
+    line-height: 1.65;
+  }
+
+  #sr-portal h1,
+  #sr-portal h2,
+  #sr-portal h3 {
+    font-family: "Playfair Display", "Merriweather", Georgia, "Palatino Linotype", "Liberation Serif", serif;
+    color: var(--sr-accent, #0f172a);
+    line-height: 1.3;
+  }
+}
+
+@layer layout {
+  #sr-portal .page-shell {
+    max-width: 72ch;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+@layer components {
+  #sr-portal .essay-header {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--sr-border, #cbd5e1);
+  }
+
+  #sr-portal .essay-header h1 {
+    margin: 0;
+    font-size: 1.85rem;
+  }
+
+  #sr-portal .essay-section {
+    margin-bottom: 1.75rem;
+  }
+
+  #sr-portal .essay-section h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.35rem;
+  }
+
+  #sr-portal .essay-section p {
+    margin: 0 0 1rem;
+  }
+
+  #sr-portal .essay-section ol,
+  #sr-portal .essay-section ul {
+    margin: 0.9rem 0 1.25rem 1.5rem;
+  }
+
+  #sr-portal .essay-section li {
+    margin-bottom: 0.55rem;
+  }
+
+  #sr-portal .essay-signature {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.55rem 1.25rem;
+    background-color: #122b52;
+    color: #f7edd4;
+    border: 1px solid #8a795d;
+    outline: 2px solid #122b52;
+    letter-spacing: 0.04em;
+    font-size: 1.05rem;
+  }
+}
+
+@layer ads {
+  #sr-portal .ad-slot {
+    margin: 2.25rem auto;
+    max-width: 728px;
+    min-height: 90px;
+    background-color: var(--sr-surface, #f8fafc);
+    border: 1px dashed var(--sr-border, #cbd5e1);
+  }
+
+  #sr-portal .ad-slot:empty {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    #sr-portal .ad-slot {
+      min-height: 100px;
+    }
+  }
+}
